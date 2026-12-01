@@ -3,7 +3,7 @@
   "files": {
     "evaluation/checks/client/core.client.test.jsx": "54e7821628278e3b448ac1a4aecbd15cee66493c19bca0be8bc9569000bd2d23",
     "evaluation/checks/client/issue-03.client.test.jsx": "11fdfaa468316187637788ad0607ac117333cd0fbe7e694ad430d7c7b975e496",
-    "evaluation/checks/manifest.json": "d04cea5e6b24be334da8b7c143da251e5a625be20714097eb8424df66f6eceb0",
+    "evaluation/checks/manifest.json": "086c4273b56948894340d2cef4e99baa947a0563f2a0abafa0032358886845a3",
     "evaluation/checks/server/core.test.js": "9abb5b78c334a7ad2362e3aff326c6ef8e96e442c11045dbb56e1a3600222bd1",
     "evaluation/checks/server/issue-01.session.test.js": "b61775a3a29c590c0832eb9b85ff6408ceaaddfcc7335dbed301486e8b8d8bcb",
     "evaluation/checks/server/issue-02.task-create.test.js": "e355865f5eccd1b09de20a5b6678b7d56ce6f0f6737efb8cbbd8e9d7c254ded2",
