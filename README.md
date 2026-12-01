@@ -114,7 +114,6 @@ cd taskflow-debug-challenge
 
 **Option 2: without Git.** On https://github.com/Ayush5071/taskflow-debug-challenge click
 the green **Code** button → **Download ZIP**, then unzip it somewhere simple, for example `C:\competition\`.
-(If your organizers gave you a `TaskFlow-teamXX.zip` instead, just unzip that.)
 
 Then:
 1. Open the project folder in **VS Code** (File → Open Folder…).
@@ -220,7 +219,7 @@ Run these inside the `TaskFlow` folder.
 
 | Command | What it does |
 |---|---|
-| `npm install` | Install all packages (once, or after a fresh unzip) |
+| `npm install` | Install all packages (once, after cloning) |
 | `npm run setup` | Create the `.env` settings file (never overwrites an existing one) |
 | `npm run check:db` | Check that MongoDB is running and reachable |
 | `npm run seed` | Reset the database to the demo data |

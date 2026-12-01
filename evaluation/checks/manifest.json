@@ -1,15 +1,15 @@
 {
   "groups": {
-    "ISSUE-01": 2,
     "ISSUE-05": 2,
-    "ISSUE-04": 2,
+    "ISSUE-07": 2,
     "ISSUE-03": 2,
     "ISSUE-09": 1,
-    "ISSUE-07": 2,
     "ISSUE-06": 1,
-    "ISSUE-10": 1,
-    "ISSUE-08": 1,
+    "ISSUE-01": 2,
+    "ISSUE-04": 2,
     "ISSUE-02": 1,
+    "ISSUE-08": 1,
+    "ISSUE-10": 1,
     "CORE": 21
   }
 }

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-01T22:59:30.459Z",
+  "generatedAt": "2026-12-01T23:08:59.595Z",
   "files": {
     "evaluation/checks/client/core.client.test.jsx": "54e7821628278e3b448ac1a4aecbd15cee66493c19bca0be8bc9569000bd2d23",
     "evaluation/checks/client/issue-03.client.test.jsx": "11fdfaa468316187637788ad0607ac117333cd0fbe7e694ad430d7c7b975e496",
-    "evaluation/checks/manifest.json": "0da3f2fe59a3c30767d75c77a93d5e55dc5b81e8e628e4afb6a19e357b50c11c",
+    "evaluation/checks/manifest.json": "d04cea5e6b24be334da8b7c143da251e5a625be20714097eb8424df66f6eceb0",
     "evaluation/checks/server/core.test.js": "9abb5b78c334a7ad2362e3aff326c6ef8e96e442c11045dbb56e1a3600222bd1",
     "evaluation/checks/server/issue-01.session.test.js": "b61775a3a29c590c0832eb9b85ff6408ceaaddfcc7335dbed301486e8b8d8bcb",
     "evaluation/checks/server/issue-02.task-create.test.js": "e355865f5eccd1b09de20a5b6678b7d56ce6f0f6737efb8cbbd8e9d7c254ded2",
@@ -30,6 +30,6 @@
     "evaluation/lib/scoring.js": "01d81e1490bcde19f59f0fbb9b286ed0b96e3fe291c5ec84b5cb1608539a13ab",
     "evaluation/runner.js": "34af57ee56e0a972efdca55db7b10d7702b159c44296f79330cce60eed44182c",
     "AGENTS.md": "0cb96f30956ae1bdb3f3f0165519a0aee25f49b38fff90eabfcdeaf14d4e3563",
-    "taskflow.variant.json": "bae82f98f31d6d2f5ccd13eb001e709b83bdfd25eaaa7956cd052c6ab6bc9940"
+    "taskflow.variant.json": "4a0818cd540c17931c41d61a9b1b8e29905d23f68a6dcfa80dbc74534b75b26a"
   }
 }
