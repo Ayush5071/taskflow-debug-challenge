@@ -261,6 +261,36 @@ function printGroup(id, title, meta, tests) {
   console.log('');
 }
 
+function formatDuration(ms) {
+  const mins = Math.max(0, Math.round(ms / 60000));
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  return h ? `${h} h ${m} min` : `${m} min`;
+}
+
+/** The box contestants show to the coordinator when they report a score. */
+function scoreCardLines(log) {
+  const s = log.score;
+  const fixed = s.issues.filter((i) => i.status === 'PASS').map((i) => i.id.slice(6));
+  const when = new Date(log.finishedAt);
+  return [
+    'SCORE CARD  -  show this screen to the coordinator',
+    '',
+    `Team           : ${log.team.teamId}`,
+    `Score          : ${s.total} / ${s.max}`,
+    `Issues fixed   : ${fixed.length} / 10${fixed.length ? `  (${fixed.join(', ')})` : ''}`,
+    `Core checks    : ${s.regression.passed} / ${s.regression.total}${s.regression.penalty ? `  (-${s.regression.penalty} pts)` : ''}`,
+    `Date and time  : ${when.toLocaleDateString()} ${when.toLocaleTimeString()}`,
+    `Time since your first run : ${formatDuration(when - new Date(log.scoreCard.firstRunAt))}`,
+    `Run ID         : ${log.runId}`,
+  ];
+}
+
+function boxed(lines) {
+  const width = Math.max(...lines.map((l) => l.length)) + 2;
+  return [`+${'-'.repeat(width + 2)}+`, ...lines.map((l) => `|  ${l.padEnd(width)}|`), `+${'-'.repeat(width + 2)}+`];
+}
+
 function renderText(log) {
   const L = [];
   const s = log.score;
@@ -291,6 +321,8 @@ function renderText(log) {
     for (const t of log.tests.filter((x) => x.group === 'CORE' && x.status !== 'passed')) L.push(`   [FAIL] ${t.title}  (${t.explanation.location})`);
     L.push('-'.repeat(72));
     L.push(`PROVISIONAL SCORE: ${s.total} / ${s.max}`);
+    L.push('');
+    L.push(...boxed(scoreCardLines(log)));
   } else {
     L.push('-'.repeat(72));
     L.push('Focused run - no total score. Run `npm run evaluate` for the full provisional score.');
@@ -375,6 +407,13 @@ async function main() {
     suiteErrors,
   };
 
+  // "Time since your first run": earliest run recorded in either ledger (or this run)
+  const earliest = [audit.readLedger(localLedger).entries[0], audit.readLedger(historyLedger).entries[0]]
+    .filter(Boolean)
+    .map((e) => e.timestamp)
+    .sort()[0];
+  log.scoreCard = { firstRunAt: earliest || log.startedAt };
+
   const payload = {
     runId,
     team,
@@ -438,7 +477,10 @@ async function main() {
 
   if (mode === 'full') {
     const passed = result.issues.filter((i) => i.status === 'PASS').length;
-    console.log(bold(`PROVISIONAL SCORE: ${result.total} / ${result.max}`) + dim(`   (${passed}/10 issues fully fixed · official score: organizers' hidden checks)`));
+    console.log(bold(`PROVISIONAL SCORE: ${result.total} / ${result.max}`) + dim(`   (${passed}/10 issues fully fixed)`));
+    console.log('');
+    for (const line of boxed(scoreCardLines(log))) console.log(bold(cyan(line)));
+    console.log(dim('Happy with this score? Call the coordinator and show this score card. They note your score and time for the ranking.'));
   } else {
     console.log(dim('Focused run: no total score. Run `npm run evaluate` (without --issue) for the full provisional score.'));
   }

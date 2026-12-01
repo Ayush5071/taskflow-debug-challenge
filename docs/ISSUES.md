@@ -37,6 +37,9 @@ General rules for every ticket:
 2. Follow the request: route → middleware → controller → service → model (see the project structure in the README).
 3. Add `console.log` lines or use the debugger to compare what happens with what the ticket expects.
 4. Make the smallest change that fixes it, then run `npm run evaluate` again to check nothing else broke.
+5. Got a new best score? **Call the coordinator and show the SCORE CARD** printed at the end of
+   `npm run evaluate`. They note your score and time for the live ranking (highest score first; on a
+   tie, whoever reached it first). See "Report your score" in the README.
 
 ---
 

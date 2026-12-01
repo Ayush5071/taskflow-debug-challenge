@@ -50,6 +50,9 @@ npm run dev          # start backend + frontend together
 npm run evaluate     # run the checks (as often as you like)
 ```
 
+When `npm run evaluate` shows a score you are happy with, **call the coordinator and show the SCORE CARD**
+at the bottom of the output. They record your score and time for the live ranking.
+
 Open **http://localhost:5173** and log in as `admin@taskflow.test` with password `TaskFlow!2026`.
 
 If any step fails, follow the detailed guide below.
@@ -278,7 +281,8 @@ TaskFlow/
 | A ticket scores | only when it is **fully** fixed (no partial points) |
 | Breaking things | each broken "core" check costs 2 points |
 | Local score | `npm run evaluate` gives a **provisional** score |
-| Official score | the organizers run a larger **hidden** set of checks on the code you submit |
+| Live ranking | run `npm run evaluate`, then **report your score card to the coordinator**: highest score first, ties go to whoever reached it first (see [Report your score](#report-your-score-live-ranking)) |
+| Final check | after the event the organizers verify the code you submit with their own tests |
 
 The bugs are real logic mistakes, not typos that stop the app from starting. Start with
 the very easy tickets (01–04).
@@ -332,6 +336,42 @@ How to read it:
 > test every acceptance criterion. The **official** score comes from the organizers'
 > hidden checks, run on your code with their own unchanged test files. Make sure your fix
 > satisfies **all** the acceptance criteria in docs/ISSUES.md, not just the public check.
+
+### Report your score (live ranking)
+
+The ranking during the event is **live** and based on the scores **you report**:
+
+1. After you fix something, run the full check:
+   ```bash
+   npm run evaluate
+   ```
+2. At the end it prints a **SCORE CARD**:
+   ```
+   +------------------------------------------------------+
+   |  SCORE CARD  -  show this screen to the coordinator  |
+   |                                                      |
+   |  Team           : team03                             |
+   |  Score          : 63 / 100                           |
+   |  Issues fixed   : 6 / 10  (01, 02, 03, 04, 05, 07)   |
+   |  Core checks    : 21 / 21                            |
+   |  Date and time  : 2/12/2026 11:42:10 am              |
+   |  Time since your first run : 1 h 37 min              |
+   |  Run ID         : 20261202114148-3f9a1c2e            |
+   +------------------------------------------------------+
+   ```
+3. When you think this is your best score (for example **100 / 100**), **call the coordinator to your
+   desk right away** and show the score card on your screen. Don't close the terminal before they've seen it.
+4. The coordinator notes your **score**, the **time** and the **Run ID**. You can report again later
+   whenever your score goes up.
+
+**Ranking rule:** highest score first. If two teams have the same score, the team that reached it
+**first** ranks higher, so report as soon as you reach a new best score.
+
+Notes:
+- Only a **full** run (`npm run evaluate` without `--issue`) prints a score card. Focused runs don't.
+- Every run is saved in `logs/` with its Run ID, so the coordinator can check that a reported score is real.
+- After the event, the organizers also check the code you submit with their own tests. Scores
+  reached by editing the tests or hard-coding answers do not count.
 
 ### Logs
 Every run is saved and never overwritten:
