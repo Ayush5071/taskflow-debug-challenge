@@ -1,0 +1,1147 @@
+{
+  "variant": "V00-SHARED",
+  "company": "Lumen Works",
+  "password": "TaskFlow!2026",
+  "users": [
+    {
+      "key": "admin",
+      "name": "Lena Costa",
+      "email": "admin@taskflow.test",
+      "title": "Engineering Manager",
+      "demo": "project admin (2 projects)",
+      "avatarColor": "sky",
+      "bio": "Engineering Manager at Lumen Works."
+    },
+    {
+      "key": "member",
+      "name": "Zara Osei",
+      "email": "member@taskflow.test",
+      "title": "Frontend Engineer",
+      "demo": "regular member (2 projects)",
+      "avatarColor": "violet",
+      "bio": "Frontend Engineer at Lumen Works."
+    },
+    {
+      "key": "outsider",
+      "name": "Mateo Varga",
+      "email": "outsider@taskflow.test",
+      "title": "Product Designer",
+      "demo": "admin of a separate project",
+      "avatarColor": "teal",
+      "bio": "Product Designer at Lumen Works."
+    },
+    {
+      "key": "u3",
+      "name": "Emeka Rossi",
+      "email": "emeka.rossi@lumenworks.example",
+      "title": "Product Manager",
+      "avatarColor": "orange",
+      "bio": "Product Manager at Lumen Works."
+    },
+    {
+      "key": "u4",
+      "name": "Chen Lindqvist",
+      "email": "chen.lindqvist@lumenworks.example",
+      "title": "Product Manager",
+      "avatarColor": "indigo",
+      "bio": "Product Manager at Lumen Works."
+    },
+    {
+      "key": "u5",
+      "name": "Uma Okafor",
+      "email": "uma.okafor@lumenworks.example",
+      "title": "QA Engineer",
+      "avatarColor": "emerald",
+      "bio": "QA Engineer at Lumen Works."
+    },
+    {
+      "key": "u6",
+      "name": "Nadia Patel",
+      "email": "nadia.patel@lumenworks.example",
+      "title": "Tech Lead",
+      "avatarColor": "amber",
+      "bio": "Tech Lead at Lumen Works."
+    },
+    {
+      "key": "u7",
+      "name": "Dalia Duarte",
+      "email": "dalia.duarte@lumenworks.example",
+      "title": "Product Designer",
+      "avatarColor": "rose",
+      "bio": "Product Designer at Lumen Works."
+    },
+    {
+      "key": "u8",
+      "name": "Farah Fischer",
+      "email": "farah.fischer@lumenworks.example",
+      "title": "Support Engineer",
+      "avatarColor": "sky",
+      "bio": "Support Engineer at Lumen Works."
+    },
+    {
+      "key": "u9",
+      "name": "Ximena Silva",
+      "email": "ximena.silva@lumenworks.example",
+      "title": "QA Engineer",
+      "avatarColor": "violet",
+      "bio": "QA Engineer at Lumen Works."
+    }
+  ],
+  "projects": [
+    {
+      "key": "WEB",
+      "name": "Website Relaunch",
+      "description": "Lumen Works: website relaunch delivery for this quarter.",
+      "color": "sky",
+      "owner": "admin",
+      "members": [
+        {
+          "user": "admin",
+          "role": "admin",
+          "joinedDaysAgo": 120
+        },
+        {
+          "user": "member",
+          "role": "member",
+          "joinedDaysAgo": 90
+        },
+        {
+          "user": "u3",
+          "role": "admin",
+          "joinedDaysAgo": 80
+        },
+        {
+          "user": "u4",
+          "role": "member",
+          "joinedDaysAgo": 60
+        },
+        {
+          "user": "u5",
+          "role": "member",
+          "joinedDaysAgo": 30
+        }
+      ]
+    },
+    {
+      "key": "MOB",
+      "name": "Mobile App",
+      "description": "Lumen Works: mobile app initiative.",
+      "color": "indigo",
+      "owner": "admin",
+      "members": [
+        {
+          "user": "admin",
+          "role": "admin",
+          "joinedDaysAgo": 70
+        },
+        {
+          "user": "member",
+          "role": "member",
+          "joinedDaysAgo": 50
+        },
+        {
+          "user": "u6",
+          "role": "member",
+          "joinedDaysAgo": 40
+        },
+        {
+          "user": "u7",
+          "role": "member",
+          "joinedDaysAgo": 20
+        }
+      ]
+    },
+    {
+      "key": "PAR",
+      "name": "Partner API",
+      "description": "Lumen Works: partner api (separate team).",
+      "color": "amber",
+      "owner": "outsider",
+      "members": [
+        {
+          "user": "outsider",
+          "role": "admin",
+          "joinedDaysAgo": 100
+        },
+        {
+          "user": "u8",
+          "role": "member",
+          "joinedDaysAgo": 45
+        },
+        {
+          "user": "u9",
+          "role": "member",
+          "joinedDaysAgo": 10
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "project": "WEB",
+      "title": "Implement webhook retries",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_review",
+      "priority": "medium",
+      "assignee": "u4",
+      "reporter": "admin",
+      "dueInDays": -3,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "WEB",
+      "title": "Prototype SSO integration",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "u4",
+      "reporter": "admin",
+      "dueInDays": 10,
+      "completedDaysAgo": 4,
+      "labels": []
+    },
+    {
+      "project": "WEB",
+      "title": "Refactor customer import",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee": "member",
+      "reporter": "admin",
+      "dueInDays": 14,
+      "completedDaysAgo": 9,
+      "labels": [
+        "design"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Review password reset email",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_review",
+      "priority": "urgent",
+      "assignee": "u3",
+      "reporter": "admin",
+      "dueInDays": -5,
+      "completedDaysAgo": null,
+      "labels": [
+        "perf",
+        "frontend"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Audit empty states",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "high",
+      "assignee": null,
+      "reporter": "u3",
+      "dueInDays": 12,
+      "completedDaysAgo": 11,
+      "labels": [
+        "backend"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Implement bulk edit dialog",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "low",
+      "assignee": "member",
+      "reporter": "admin",
+      "dueInDays": 16,
+      "completedDaysAgo": 2,
+      "labels": [
+        "bug"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Migrate role permissions matrix",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "u4",
+      "reporter": "u3",
+      "dueInDays": 2,
+      "completedDaysAgo": 3,
+      "labels": [
+        "frontend",
+        "security"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Review locale formatting",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_review",
+      "priority": "medium",
+      "assignee": "u4",
+      "reporter": "u3",
+      "dueInDays": 3,
+      "completedDaysAgo": null,
+      "labels": [
+        "research",
+        "bug"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Automate CSV export",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_review",
+      "priority": "medium",
+      "assignee": "u4",
+      "reporter": "u3",
+      "dueInDays": 13,
+      "completedDaysAgo": null,
+      "labels": [
+        "docs"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Implement release checklist",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "high",
+      "assignee": "u5",
+      "reporter": "u3",
+      "dueInDays": -5,
+      "completedDaysAgo": 1,
+      "labels": [
+        "design",
+        "bug"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Migrate status page",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_review",
+      "priority": "medium",
+      "assignee": "admin",
+      "reporter": "admin",
+      "dueInDays": 11,
+      "completedDaysAgo": null,
+      "labels": [
+        "frontend"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Design audit log retention",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "low",
+      "assignee": null,
+      "reporter": "u3",
+      "dueInDays": 14,
+      "completedDaysAgo": null,
+      "labels": [
+        "research"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Design error tracking alerts",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "high",
+      "assignee": "u4",
+      "reporter": "u3",
+      "dueInDays": 7,
+      "completedDaysAgo": null,
+      "labels": [
+        "frontend"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Audit search indexing",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": null,
+      "reporter": "u3",
+      "dueInDays": -10,
+      "completedDaysAgo": 1,
+      "labels": [
+        "infra"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Implement cache invalidation",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "urgent",
+      "assignee": "u4",
+      "reporter": "u3",
+      "dueInDays": 9,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "WEB",
+      "title": "Optimise report scheduler",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": "u5",
+      "reporter": "admin",
+      "dueInDays": -2,
+      "completedDaysAgo": null,
+      "labels": [
+        "docs",
+        "backend"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Document billing invoices",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee": "u3",
+      "reporter": "admin",
+      "dueInDays": -6,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "WEB",
+      "title": "Design onboarding checklist",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "member",
+      "reporter": "u3",
+      "dueInDays": 4,
+      "completedDaysAgo": 7,
+      "labels": []
+    },
+    {
+      "project": "WEB",
+      "title": "Migrate notification preferences",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "urgent",
+      "assignee": "u3",
+      "reporter": "u3",
+      "dueInDays": 17,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "WEB",
+      "title": "Review feature flag cleanup",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "urgent",
+      "assignee": null,
+      "reporter": "u3",
+      "dueInDays": -5,
+      "completedDaysAgo": null,
+      "labels": [
+        "infra"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Review login rate limiting",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "low",
+      "assignee": "member",
+      "reporter": "admin",
+      "dueInDays": 18,
+      "completedDaysAgo": 8,
+      "labels": []
+    },
+    {
+      "project": "WEB",
+      "title": "Migrate API pagination",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "low",
+      "assignee": "u3",
+      "reporter": "admin",
+      "dueInDays": null,
+      "completedDaysAgo": null,
+      "labels": [
+        "backend",
+        "security"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Refactor accessibility labels",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": "u3",
+      "reporter": "admin",
+      "dueInDays": 4,
+      "completedDaysAgo": null,
+      "labels": [
+        "design",
+        "backend"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Document load test plan",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "low",
+      "assignee": null,
+      "reporter": "u3",
+      "dueInDays": -9,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "WEB",
+      "title": "Review dark mode toggle",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "high",
+      "assignee": "u5",
+      "reporter": "u3",
+      "dueInDays": null,
+      "completedDaysAgo": null,
+      "labels": [
+        "security"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Optimise mobile navigation",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee": null,
+      "reporter": "admin",
+      "dueInDays": null,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "WEB",
+      "title": "Prototype usage analytics",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "low",
+      "assignee": "member",
+      "reporter": "u3",
+      "dueInDays": 14,
+      "completedDaysAgo": 7,
+      "labels": [
+        "design",
+        "research"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Test image upload limits",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "urgent",
+      "assignee": null,
+      "reporter": "admin",
+      "dueInDays": 14,
+      "completedDaysAgo": null,
+      "labels": [
+        "security",
+        "backend"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Implement database backups",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee": "u5",
+      "reporter": "admin",
+      "dueInDays": 8,
+      "completedDaysAgo": 9,
+      "labels": [
+        "a11y"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Automate session timeout banner",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": null,
+      "reporter": "u3",
+      "dueInDays": 17,
+      "completedDaysAgo": null,
+      "labels": [
+        "docs"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Audit webhook retries (phase 2)",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": null,
+      "reporter": "admin",
+      "dueInDays": 2,
+      "completedDaysAgo": 10,
+      "labels": []
+    },
+    {
+      "project": "WEB",
+      "title": "Document SSO integration (phase 2)",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee": "admin",
+      "reporter": "u3",
+      "dueInDays": -7,
+      "completedDaysAgo": null,
+      "labels": [
+        "a11y",
+        "docs"
+      ]
+    },
+    {
+      "project": "WEB",
+      "title": "Implement customer import (phase 2)",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "low",
+      "assignee": null,
+      "reporter": "admin",
+      "dueInDays": -2,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "WEB",
+      "title": "Optimise password reset email (phase 2)",
+      "description": "Part of Website Relaunch. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "admin",
+      "reporter": "u3",
+      "dueInDays": 1,
+      "completedDaysAgo": null,
+      "labels": [
+        "docs",
+        "a11y"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Prototype onboarding checklist",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "high",
+      "assignee": "u7",
+      "reporter": "admin",
+      "dueInDays": -2,
+      "completedDaysAgo": 10,
+      "labels": []
+    },
+    {
+      "project": "MOB",
+      "title": "Review cache invalidation",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee": "u7",
+      "reporter": "admin",
+      "dueInDays": 15,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "MOB",
+      "title": "Implement usage analytics",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "u6",
+      "reporter": "admin",
+      "dueInDays": 7,
+      "completedDaysAgo": 6,
+      "labels": [
+        "infra",
+        "perf"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Automate mobile navigation",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "high",
+      "assignee": "admin",
+      "reporter": "admin",
+      "dueInDays": 15,
+      "completedDaysAgo": 2,
+      "labels": [
+        "design",
+        "perf"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Audit feature flag cleanup",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "member",
+      "reporter": "admin",
+      "dueInDays": 2,
+      "completedDaysAgo": 9,
+      "labels": [
+        "security"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Migrate dark mode toggle",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": "u7",
+      "reporter": "admin",
+      "dueInDays": 6,
+      "completedDaysAgo": null,
+      "labels": [
+        "backend"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Prototype report scheduler",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "low",
+      "assignee": null,
+      "reporter": "admin",
+      "dueInDays": 19,
+      "completedDaysAgo": null,
+      "labels": [
+        "research"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Document SSO integration",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": null,
+      "reporter": "admin",
+      "dueInDays": -5,
+      "completedDaysAgo": null,
+      "labels": [
+        "infra"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Optimise API pagination",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "high",
+      "assignee": null,
+      "reporter": "admin",
+      "dueInDays": 1,
+      "completedDaysAgo": null,
+      "labels": [
+        "perf",
+        "a11y"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Optimise notification preferences",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "low",
+      "assignee": null,
+      "reporter": "admin",
+      "dueInDays": 9,
+      "completedDaysAgo": 0,
+      "labels": [
+        "a11y"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Refactor database backups",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee": "u6",
+      "reporter": "admin",
+      "dueInDays": 8,
+      "completedDaysAgo": 4,
+      "labels": []
+    },
+    {
+      "project": "MOB",
+      "title": "Test webhook retries",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "in_review",
+      "priority": "medium",
+      "assignee": "u6",
+      "reporter": "admin",
+      "dueInDays": -3,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "MOB",
+      "title": "Document status page",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": null,
+      "reporter": "admin",
+      "dueInDays": -3,
+      "completedDaysAgo": null,
+      "labels": [
+        "security"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Automate error tracking alerts",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "admin",
+      "reporter": "admin",
+      "dueInDays": null,
+      "completedDaysAgo": 3,
+      "labels": [
+        "infra"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Test billing invoices",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "low",
+      "assignee": "member",
+      "reporter": "admin",
+      "dueInDays": 9,
+      "completedDaysAgo": 1,
+      "labels": [
+        "research"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Audit image upload limits",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "in_review",
+      "priority": "low",
+      "assignee": null,
+      "reporter": "admin",
+      "dueInDays": null,
+      "completedDaysAgo": null,
+      "labels": [
+        "bug",
+        "design"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Refactor bulk edit dialog",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "high",
+      "assignee": "u7",
+      "reporter": "admin",
+      "dueInDays": null,
+      "completedDaysAgo": null,
+      "labels": [
+        "a11y"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Refactor audit log retention",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "in_review",
+      "priority": "medium",
+      "assignee": "member",
+      "reporter": "admin",
+      "dueInDays": 19,
+      "completedDaysAgo": null,
+      "labels": [
+        "research"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Review release checklist",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee": "u7",
+      "reporter": "admin",
+      "dueInDays": 18,
+      "completedDaysAgo": 11,
+      "labels": []
+    },
+    {
+      "project": "MOB",
+      "title": "Design accessibility labels",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "u6",
+      "reporter": "admin",
+      "dueInDays": -2,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "MOB",
+      "title": "Fix load test plan",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": null,
+      "reporter": "admin",
+      "dueInDays": 5,
+      "completedDaysAgo": 3,
+      "labels": [
+        "perf"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Prototype CSV export",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "u6",
+      "reporter": "admin",
+      "dueInDays": -2,
+      "completedDaysAgo": 4,
+      "labels": [
+        "security"
+      ]
+    },
+    {
+      "project": "MOB",
+      "title": "Refactor locale formatting",
+      "description": "Part of Mobile App. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "low",
+      "assignee": "u6",
+      "reporter": "admin",
+      "dueInDays": 10,
+      "completedDaysAgo": null,
+      "labels": [
+        "backend"
+      ]
+    },
+    {
+      "project": "PAR",
+      "title": "Implement CSV export",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "high",
+      "assignee": null,
+      "reporter": "outsider",
+      "dueInDays": null,
+      "completedDaysAgo": 11,
+      "labels": [
+        "docs"
+      ]
+    },
+    {
+      "project": "PAR",
+      "title": "Review mobile navigation",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "outsider",
+      "reporter": "outsider",
+      "dueInDays": 12,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "PAR",
+      "title": "Audit feature flag cleanup",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "in_review",
+      "priority": "low",
+      "assignee": "u8",
+      "reporter": "outsider",
+      "dueInDays": 13,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "PAR",
+      "title": "Design SSO integration",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": "u9",
+      "reporter": "outsider",
+      "dueInDays": -8,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "PAR",
+      "title": "Audit accessibility labels",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "low",
+      "assignee": "u9",
+      "reporter": "outsider",
+      "dueInDays": 10,
+      "completedDaysAgo": null,
+      "labels": [
+        "frontend",
+        "research"
+      ]
+    },
+    {
+      "project": "PAR",
+      "title": "Review notification preferences",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "todo",
+      "priority": "high",
+      "assignee": "outsider",
+      "reporter": "outsider",
+      "dueInDays": -4,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "PAR",
+      "title": "Implement onboarding checklist",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "high",
+      "assignee": "u8",
+      "reporter": "outsider",
+      "dueInDays": -1,
+      "completedDaysAgo": 0,
+      "labels": [
+        "docs",
+        "perf"
+      ]
+    },
+    {
+      "project": "PAR",
+      "title": "Prototype status page",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "urgent",
+      "assignee": "outsider",
+      "reporter": "outsider",
+      "dueInDays": 19,
+      "completedDaysAgo": null,
+      "labels": [
+        "design"
+      ]
+    },
+    {
+      "project": "PAR",
+      "title": "Test dark mode toggle",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "u9",
+      "reporter": "outsider",
+      "dueInDays": 12,
+      "completedDaysAgo": 9,
+      "labels": [
+        "docs",
+        "bug"
+      ]
+    },
+    {
+      "project": "PAR",
+      "title": "Audit API pagination",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee": "u9",
+      "reporter": "outsider",
+      "dueInDays": -9,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "PAR",
+      "title": "Automate database backups",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "urgent",
+      "assignee": "outsider",
+      "reporter": "outsider",
+      "dueInDays": -1,
+      "completedDaysAgo": null,
+      "labels": []
+    },
+    {
+      "project": "PAR",
+      "title": "Implement report scheduler",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "low",
+      "assignee": "u9",
+      "reporter": "outsider",
+      "dueInDays": -2,
+      "completedDaysAgo": 4,
+      "labels": []
+    },
+    {
+      "project": "PAR",
+      "title": "Optimise webhook retries",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": "outsider",
+      "reporter": "outsider",
+      "dueInDays": 11,
+      "completedDaysAgo": null,
+      "labels": [
+        "design",
+        "security"
+      ]
+    },
+    {
+      "project": "PAR",
+      "title": "Fix error tracking alerts",
+      "description": "Part of Partner API. Acceptance criteria to be confirmed with the team.",
+      "status": "done",
+      "priority": "high",
+      "assignee": "u8",
+      "reporter": "outsider",
+      "dueInDays": null,
+      "completedDaysAgo": 3,
+      "labels": [
+        "infra",
+        "bug"
+      ]
+    }
+  ]
+}

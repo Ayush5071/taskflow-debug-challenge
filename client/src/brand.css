@@ -1,0 +1,10 @@
+/* Brand palette (RGB triplets). Cosmetic only. */
+:root {
+  --brand-50: 238 242 255;
+  --brand-100: 224 231 255;
+  --brand-200: 199 210 254;
+  --brand-500: 99 102 241;
+  --brand-600: 79 70 229;
+  --brand-700: 67 56 202;
+  --brand-900: 49 46 129;
+}

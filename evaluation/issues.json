@@ -1,0 +1,21 @@
+{
+  "maxScore": 100,
+  "issues": [
+    { "id": "ISSUE-01", "title": "Authentication and session handling", "points": 5, "difficulty": "very easy" },
+    { "id": "ISSUE-02", "title": "Task creation and persistence", "points": 5, "difficulty": "very easy" },
+    { "id": "ISSUE-03", "title": "Combined task filtering", "points": 8, "difficulty": "very easy" },
+    { "id": "ISSUE-04", "title": "Project role-based access control", "points": 10, "difficulty": "very easy" },
+    { "id": "ISSUE-05", "title": "Membership validation for task assignment", "points": 10, "difficulty": "easy" },
+    { "id": "ISSUE-06", "title": "Pagination consistency", "points": 10, "difficulty": "easy" },
+    { "id": "ISSUE-07", "title": "Dashboard analytics", "points": 12, "difficulty": "medium" },
+    { "id": "ISSUE-08", "title": "Concurrent task updates", "points": 12, "difficulty": "medium" },
+    { "id": "ISSUE-09", "title": "Activity history attribution", "points": 13, "difficulty": "hard" },
+    { "id": "ISSUE-10", "title": "Cross-project and cross-user data isolation", "points": 15, "difficulty": "hard" }
+  ],
+  "regression": {
+    "group": "CORE",
+    "title": "Core regression",
+    "penaltyPerFailure": 2,
+    "maxPenalty": 20
+  }
+}
