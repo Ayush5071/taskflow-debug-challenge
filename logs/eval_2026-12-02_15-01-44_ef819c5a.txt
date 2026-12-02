@@ -1,0 +1,16 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-05)
+========================================================================
+Run ID        : 20261202150144-ef819c5a
+Team          : team01 (variant V00-SHARED)
+Started       : 2026-12-02T09:31:44.971Z
+Finished      : 2026-12-02T09:31:50.167Z (5.2s)
+Integrity     : evaluation files unmodified
+Audit notes   : project ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry; project ledger: entry 12 (20261202150048-df269de7) does not link to the previous entry; history ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry; history ledger: entry 12 (20261202150048-df269de7) does not link to the previous entry
+
+ISSUE-05  Membership validation for task assignment    PASS     2/2  10/10
+   [PASS] a task cannot be reassigned to someone outside the project (172 ms)
+   [PASS] creating a task for a non-member is rejected (95 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

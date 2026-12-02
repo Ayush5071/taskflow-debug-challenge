@@ -1,0 +1,15 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-06)
+========================================================================
+Run ID        : 20261202150908-03d510e1
+Team          : team01 (variant V00-SHARED)
+Started       : 2026-12-02T09:39:08.239Z
+Finished      : 2026-12-02T09:39:13.354Z (5.1s)
+Integrity     : evaluation files unmodified
+Audit notes   : project ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry; project ledger: entry 12 (20261202150048-df269de7) does not link to the previous entry; history ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry; history ledger: entry 12 (20261202150048-df269de7) does not link to the previous entry
+
+ISSUE-06  Pagination consistency                       PASS     1/1  10/10
+   [PASS] walking every page returns each task exactly once (220 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

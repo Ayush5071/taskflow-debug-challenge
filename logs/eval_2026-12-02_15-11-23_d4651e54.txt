@@ -1,0 +1,15 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-02)
+========================================================================
+Run ID        : 20261202151123-d4651e54
+Team          : team01 (variant V00-SHARED)
+Started       : 2026-12-02T09:41:23.343Z
+Finished      : 2026-12-02T09:41:28.395Z (5.1s)
+Integrity     : evaluation files unmodified
+Audit notes   : project ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry; project ledger: entry 12 (20261202150048-df269de7) does not link to the previous entry; history ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry; history ledger: entry 12 (20261202150048-df269de7) does not link to the previous entry
+
+ISSUE-02  Task creation and persistence                PASS     1/1  5/5
+   [PASS] a created task can be read back with the values that were submitted (187 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

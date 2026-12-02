@@ -1,0 +1,51 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT
+========================================================================
+Run ID        : 20261202152629-e27d581d
+Team          : team01 (variant V00-SHARED)
+Started       : 2026-12-02T09:56:29.033Z
+Finished      : 2026-12-02T09:56:44.112Z (15.1s)
+Integrity     : evaluation files unmodified
+Audit notes   : project ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry; project ledger: entry 12 (20261202150048-df269de7) does not link to the previous entry; project ledger: entry 29 (20261202152351-82b2a345) does not link to the previous entry; history ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry; history ledger: entry 12 (20261202150048-df269de7) does not link to the previous entry; history ledger: entry 29 (20261202152351-82b2a345) does not link to the previous entry
+
+ISSUE-01  Authentication and session handling          PASS     2/2  5/5
+   [PASS] a token stops working after the user signs out (70 ms)
+   [PASS] an expired token is rejected (25 ms)
+ISSUE-02  Task creation and persistence                PASS     1/1  5/5
+   [PASS] a created task can be read back with the values that were submitted (118 ms)
+ISSUE-03  Combined task filtering                      PASS     2/2  8/8
+   [PASS] status + priority filters return only tasks matching both (66 ms)
+   [PASS] the task list request carries every selected filter (2 ms)
+ISSUE-04  Project role-based access control            PASS     2/2  10/10
+   [PASS] a regular member cannot delete a task (83 ms)
+   [PASS] an admin can delete a task (38 ms)
+ISSUE-05  Membership validation for task assignment    PASS     2/2  10/10
+   [PASS] a task cannot be reassigned to someone outside the project (76 ms)
+   [PASS] creating a task for a non-member is rejected (41 ms)
+ISSUE-06  Pagination consistency                       PASS     1/1  10/10
+   [PASS] walking every page returns each task exactly once (160 ms)
+ISSUE-07  Dashboard analytics                          PASS     2/2  12/12
+   [PASS] summary counts reflect the project tasks (69 ms)
+   [PASS] the 7-day completion trend counts recently completed tasks (32 ms)
+ISSUE-08  Concurrent task updates                      PASS     1/1  12/12
+   [PASS] of several simultaneous edits based on the same version, only one wins (137 ms)
+ISSUE-09  Activity history attribution                 PASS     1/1  13/13
+   [PASS] the person who edits a task is recorded as the actor, with the change (103 ms)
+ISSUE-10  Cross-project and cross-user data isolation  PASS     1/1  15/15
+   [PASS] a task from another project cannot be modified through my project URL (87 ms)
+CORE      Core regression 21/21  penalty -0
+------------------------------------------------------------------------
+PROVISIONAL SCORE: 100 / 100
+
++----------------------------------------------------------------------+
+|  SCORE CARD  -  show this screen to the coordinator                  |
+|                                                                      |
+|  Team           : team01                                             |
+|  Score          : 100 / 100                                          |
+|  Issues fixed   : 10 / 10  (01, 02, 03, 04, 05, 06, 07, 08, 09, 10)  |
+|  Core checks    : 21 / 21                                            |
+|  Date and time  : 2/12/2026 3:26:44 pm                               |
+|  Time since your first run : 54 min                                  |
+|  Run ID         : 20261202152629-e27d581d                            |
++----------------------------------------------------------------------+
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

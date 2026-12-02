@@ -489,3 +489,6 @@ Never share or commit your `.env` file.
 | `npm run evaluate` can't download (no internet) | It automatically falls back to the MongoDB installed on your computer. Make sure MongoDB is installed and running (`npm run check:db`) |
 | `npm run evaluate` says "Could not get a test database" | Connect to the internet once, **or** install and start MongoDB (Step 2), then run it again |
 | I broke the data | `npm run seed` resets it |
+
+
+result screenshot:https://drive.google.com/drive/folders/1UdBazgWNlTWkUhjEm0Xt14Okol4F1fWD?usp=sharing

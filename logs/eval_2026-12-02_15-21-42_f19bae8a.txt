@@ -1,0 +1,15 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-09)
+========================================================================
+Run ID        : 20261202152142-f19bae8a
+Team          : team01 (variant V00-SHARED)
+Started       : 2026-12-02T09:51:42.155Z
+Finished      : 2026-12-02T09:51:47.205Z (5.0s)
+Integrity     : evaluation files unmodified
+Audit notes   : project ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry; project ledger: entry 12 (20261202150048-df269de7) does not link to the previous entry; history ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry; history ledger: entry 12 (20261202150048-df269de7) does not link to the previous entry
+
+ISSUE-09  Activity history attribution                 PASS     1/1  13/13
+   [PASS] the person who edits a task is recorded as the actor, with the change (215 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.
