@@ -1,0 +1,16 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-07)
+========================================================================
+Run ID        : 20261202152905-95c04d35
+Team          : team10 (variant V00-SHARED)
+Started       : 2026-12-02T09:59:05.966Z
+Finished      : 2026-12-02T09:59:14.857Z (8.9s)
+Integrity     : evaluation files unmodified
+Audit notes   : project ledger: entry 2 (20261202150341-cb9756be) does not link to the previous entry; project ledger: entry 3 (20261202143431-47f795a4) does not link to the previous entry; history ledger: entry 2 (20261202150341-cb9756be) does not link to the previous entry; history ledger: entry 3 (20261202143431-47f795a4) does not link to the previous entry
+
+ISSUE-07  Dashboard analytics                          PASS     2/2  12/12
+   [PASS] summary counts reflect the project tasks (203 ms)
+   [PASS] the 7-day completion trend counts recently completed tasks (53 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

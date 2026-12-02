@@ -1,0 +1,20 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-05)
+========================================================================
+Run ID        : 20261202152000-e6ffd18f
+Team          : team10 (variant V00-SHARED)
+Started       : 2026-12-02T09:50:00.617Z
+Finished      : 2026-12-02T09:50:09.352Z (8.7s)
+Integrity     : evaluation files unmodified
+Audit notes   : project ledger: entry 2 (20261202150341-cb9756be) does not link to the previous entry; project ledger: entry 3 (20261202143431-47f795a4) does not link to the previous entry; history ledger: entry 2 (20261202150341-cb9756be) does not link to the previous entry; history ledger: entry 3 (20261202143431-47f795a4) does not link to the previous entry
+
+ISSUE-05  Membership validation for task assignment    PARTIAL  1/2  0/10
+   [FAIL] a task cannot be reassigned to someone outside the project (233 ms)
+          Check: expect(res.status).toBe(400);
+          Expected: 400
+          Received: 200
+          Test:  evaluation/checks/server/issue-05.assignment.test.js:17
+   [PASS] creating a task for a non-member is rejected (60 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

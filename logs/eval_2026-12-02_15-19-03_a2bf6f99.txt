@@ -1,0 +1,19 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-03, ISSUE-04)
+========================================================================
+Run ID        : 20261202151903-a2bf6f99
+Team          : team10 (variant V00-SHARED)
+Started       : 2026-12-02T09:49:03.680Z
+Finished      : 2026-12-02T09:49:19.370Z (15.7s)
+Integrity     : evaluation files unmodified
+Audit notes   : project ledger: entry 2 (20261202150341-cb9756be) does not link to the previous entry; project ledger: entry 3 (20261202143431-47f795a4) does not link to the previous entry; history ledger: entry 2 (20261202150341-cb9756be) does not link to the previous entry; history ledger: entry 3 (20261202143431-47f795a4) does not link to the previous entry
+
+ISSUE-03  Combined task filtering                      PASS     2/2  8/8
+   [PASS] status + priority filters return only tasks matching both (119 ms)
+   [PASS] the task list request carries every selected filter (7 ms)
+ISSUE-04  Project role-based access control            PASS     2/2  10/10
+   [PASS] a regular member cannot delete a task (218 ms)
+   [PASS] an admin can delete a task (57 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

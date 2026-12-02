@@ -1,0 +1,19 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-10)
+========================================================================
+Run ID        : 20261202154357-08b5df59
+Team          : team10 (variant V00-SHARED)
+Started       : 2026-12-02T10:13:57.762Z
+Finished      : 2026-12-02T10:14:10.629Z (12.9s)
+Integrity     : evaluation files unmodified
+Audit notes   : project ledger: entry 2 (20261202150341-cb9756be) does not link to the previous entry; project ledger: entry 3 (20261202143431-47f795a4) does not link to the previous entry; history ledger: entry 2 (20261202150341-cb9756be) does not link to the previous entry; history ledger: entry 3 (20261202143431-47f795a4) does not link to the previous entry
+
+ISSUE-10  Cross-project and cross-user data isolation  FAIL     0/1  0/15
+   [FAIL] a task from another project cannot be modified through my project URL (271 ms)
+          Check: expect(res.status).toBe(404);
+          Expected: 404
+          Received: 200
+          Test:  evaluation/checks/server/issue-10.isolation.test.js:18
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.
