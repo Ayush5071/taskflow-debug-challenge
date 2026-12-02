@@ -1,0 +1,19 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-08)
+========================================================================
+Run ID        : 20261202153101-d7712ece
+Team          : team02 (variant V00-SHARED)
+Started       : 2026-12-02T10:01:01.136Z
+Finished      : 2026-12-02T10:01:10.597Z (9.5s)
+Integrity     : evaluation files unmodified
+
+ISSUE-08  Concurrent task updates                      FAIL     0/1  0/12
+   [FAIL] of several simultaneous edits based on the same version, only one wins (337 ms)
+          Check: expect(statuses.filter((s) => s === 200)).toHaveLength(1);
+          Expected length: 1
+          Received length: 0
+          Received array:  []
+          Test:  evaluation/checks/server/issue-08.concurrency.test.js:21
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

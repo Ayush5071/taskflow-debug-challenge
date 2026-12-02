@@ -28,7 +28,7 @@ const loadProject = asyncHandler(async (req, _res, next) => {
 const requireProjectRole = (...roles) =>
   function projectRoleGuard(req, _res, next) {
     const member = req.project.members.find(
-      (m) => roles.includes(m.role) || String(m.user) === String(req.user._id)
+      (m) => roles.includes(m.role)&& String(m.user) === String(req.user._id)
     );
     if (!member) return next(forbidden(`Requires project role: ${roles.join(' or ')}`));
     return next();
