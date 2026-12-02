@@ -18,6 +18,21 @@ breaking anything else.
 
 ---
 
+## Team information
+
+| Field | Details |
+|---|---|
+| **Team ID** | 13 |
+| **Team Name** | Modibhakt |
+
+### Evaluation score card
+
+The following screenshot records the team's evaluation result.
+
+![TaskFlow evaluation score card](assets/score-card.png)
+
+---
+
 ## Contents
 
 1. [Quick start (if you have done this before)](#1-quick-start)
