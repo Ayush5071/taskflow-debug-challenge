@@ -1,0 +1,14 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-01)
+========================================================================
+Run ID        : 20261202142845-c2d68d28
+Team          : team03 (variant V00-SHARED)
+Started       : 2026-12-02T08:58:45.559Z
+Finished      : 2026-12-02T08:58:50.162Z (4.6s)
+Integrity     : evaluation files unmodified
+
+ISSUE-01  Authentication and session handling          FAIL     0/2  0/5
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+[ERROR] server: Test runner failed to start.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.
