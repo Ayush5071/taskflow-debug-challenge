@@ -1,0 +1,18 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-02)
+========================================================================
+Run ID        : 20261202144029-301b5f24
+Team          : team05 (variant V00-SHARED)
+Started       : 2026-12-02T09:10:29.451Z
+Finished      : 2026-12-02T09:10:34.885Z (5.4s)
+Integrity     : evaluation files unmodified
+
+ISSUE-02  Task creation and persistence                FAIL     0/1  0/5
+   [FAIL] a created task can be read back with the values that were submitted (163 ms)
+          Check: expect(fetched.status).toBe(200);
+          Expected: 200
+          Received: 404
+          Test:  evaluation/checks/server/issue-02.task-create.test.js:20
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

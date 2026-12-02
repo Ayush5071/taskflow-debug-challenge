@@ -101,7 +101,7 @@ function buildTaskFilter(projectId, query, currentUserId) {
     conditions.push({ $or: [{ title: pattern }, { description: pattern }] });
   }
 
-  if (conditions.length) filter.$or = conditions;
+  if (conditions.length) filter.$and = conditions;
   return filter;
 }
 
@@ -227,6 +227,7 @@ async function updateTask({ project, taskId, actor, body }) {
 
   let updates = normaliseTaskInput(pick(body, UPDATABLE_FIELDS));
   if ('assignee' in updates) await ensureUserExists(updates.assignee);
+  validateAssignee(req.project, data.assignee);
   updates = applyStatusTransition(updates, task.status);
 
   const before = task;
