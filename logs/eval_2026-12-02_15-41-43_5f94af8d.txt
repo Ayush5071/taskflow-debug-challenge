@@ -1,0 +1,14 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-09)
+========================================================================
+Run ID        : 20261202154143-5f94af8d
+Team          : team02 (variant V00-SHARED)
+Started       : 2026-12-02T10:11:43.207Z
+Finished      : 2026-12-02T10:11:53.072Z (9.9s)
+Integrity     : evaluation files unmodified
+
+ISSUE-09  Activity history attribution                 PASS     1/1  13/13
+   [PASS] the person who edits a task is recorded as the actor, with the change (414 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

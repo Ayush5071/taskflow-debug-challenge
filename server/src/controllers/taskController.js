@@ -31,7 +31,7 @@ const createTask = asyncHandler(async (req, res) => {
     completedAt: data.status === 'done' ? new Date() : null,
   });
   await task.validate();
-
+  await task.save();
   await recordActivity({ ...taskActivityContext(task), actor: req.user._id, action: 'task.created' });
   await populateTask(task);
   res.status(201).json({ task: toTaskDTO(task) });
@@ -58,7 +58,10 @@ const updateTask = asyncHandler(async (req, res) => {
 });
 
 const deleteTask = asyncHandler(async (req, res) => {
-  const task = await taskService.findTask(req.params.taskId);
+  const task = await taskService.findTask(
+  req.params.taskId,
+  req.project._id
+);
   await task.deleteOne();
   await recordActivity({ ...taskActivityContext(task), actor: req.user._id, action: 'task.deleted' });
   res.status(204).end();

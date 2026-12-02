@@ -1,5 +1,5 @@
 const { Task, User } = require('../models');
-
+const mongoose = require('mongoose');
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TREND_DAYS = 7;
 
@@ -31,7 +31,7 @@ async function getProjectDashboard(projectId, now = new Date()) {
   const weekAhead = new Date(now.getTime() + 7 * DAY_MS);
 
   const [result] = await Task.aggregate([
-    { $match: { project: projectId } },
+{ $match: { project: new mongoose.Types.ObjectId(projectId) } },
     {
       $facet: {
         total: [{ $count: 'count' }],
