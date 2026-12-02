@@ -226,8 +226,10 @@ async function updateTask({ project, taskId, actor, body }) {
   }
 
   let updates = normaliseTaskInput(pick(body, UPDATABLE_FIELDS));
-  if ('assignee' in updates) await ensureUserExists(updates.assignee);
-  validateAssignee(req.project, data.assignee);
+  if ('assignee' in updates) {
+    await ensureUserExists(updates.assignee);
+    validateAssignee(project, updates.assignee);
+  }
   updates = applyStatusTransition(updates, task.status);
 
   const before = task;
