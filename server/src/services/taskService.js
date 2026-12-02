@@ -101,8 +101,7 @@ function buildTaskFilter(projectId, query, currentUserId) {
     conditions.push({ $or: [{ title: pattern }, { description: pattern }] });
   }
 
-  if (conditions.length) filter.$or = conditions;
-  return filter;
+if (conditions.length) filter.$and = conditions;  return filter;
 }
 
 /* ------------------------------------------------------------------ */
@@ -229,17 +228,18 @@ async function updateTask({ project, taskId, actor, body }) {
   if ('assignee' in updates) await ensureUserExists(updates.assignee);
   updates = applyStatusTransition(updates, task.status);
 
-  const before = task;
+  const before = task.toObject();
   task.set(updates);
   task.version += 1;
   await task.save();
 
   const changes = diffFields(before, task, Object.keys(updates).filter((f) => f !== 'completedAt'));
   await recordActivity({
+        ...taskActivityContext(task),
+
     actor: actor._id,
     action: 'task.updated',
     changes,
-    ...taskActivityContext(task),
   });
 
   return task;
