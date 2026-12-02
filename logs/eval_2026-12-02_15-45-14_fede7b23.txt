@@ -1,0 +1,15 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-03)
+========================================================================
+Run ID        : 20261202154514-fede7b23
+Team          : 08 (variant V00-SHARED)
+Started       : 2026-12-02T10:15:14.509Z
+Finished      : 2026-12-02T10:15:34.116Z (19.6s)
+Integrity     : evaluation files unmodified
+
+ISSUE-03  Combined task filtering                      PARTIAL  1/2  0/8
+   [PASS] the task list request carries every selected filter (7 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+[ERROR] server: Test runner failed to start.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

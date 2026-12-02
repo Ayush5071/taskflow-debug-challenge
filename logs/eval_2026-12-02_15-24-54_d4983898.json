@@ -1,0 +1,176 @@
+{
+  "runId": "20261202152454-d4983898",
+  "tool": "taskflow-public-evaluator",
+  "toolVersion": "1.1.0",
+  "provisional": true,
+  "mode": "focused",
+  "focus": [
+    "ISSUE-03"
+  ],
+  "team": {
+    "teamId": "08",
+    "teamIdSource": ".env",
+    "variantId": "V00-SHARED",
+    "packageId": "shared-V00-SHARED-00348947"
+  },
+  "startedAt": "2026-12-02T09:54:54.540Z",
+  "finishedAt": "2026-12-02T09:55:10.404Z",
+  "durationMs": 15864,
+  "environment": {
+    "platform": "win32",
+    "node": "v24.13.0",
+    "hostHash": "3a303970a53b"
+  },
+  "integrity": {
+    "available": true,
+    "ok": true,
+    "modified": [],
+    "added": [],
+    "removed": []
+  },
+  "audit": {
+    "findings": [],
+    "previousRuns": 0
+  },
+  "score": {
+    "total": 0,
+    "max": 100,
+    "issuePoints": 0,
+    "issues": [
+      {
+        "id": "ISSUE-01",
+        "title": "Authentication and session handling",
+        "difficulty": "very easy",
+        "points": 5,
+        "awarded": 0,
+        "passed": 0,
+        "total": 2,
+        "missing": 2,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-02",
+        "title": "Task creation and persistence",
+        "difficulty": "very easy",
+        "points": 5,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 1,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-03",
+        "title": "Combined task filtering",
+        "difficulty": "very easy",
+        "points": 8,
+        "awarded": 0,
+        "passed": 0,
+        "total": 2,
+        "missing": 2,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-04",
+        "title": "Project role-based access control",
+        "difficulty": "very easy",
+        "points": 10,
+        "awarded": 0,
+        "passed": 0,
+        "total": 2,
+        "missing": 2,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-05",
+        "title": "Membership validation for task assignment",
+        "difficulty": "easy",
+        "points": 10,
+        "awarded": 0,
+        "passed": 0,
+        "total": 2,
+        "missing": 2,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-06",
+        "title": "Pagination consistency",
+        "difficulty": "easy",
+        "points": 10,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 1,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-07",
+        "title": "Dashboard analytics",
+        "difficulty": "medium",
+        "points": 12,
+        "awarded": 0,
+        "passed": 0,
+        "total": 2,
+        "missing": 2,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-08",
+        "title": "Concurrent task updates",
+        "difficulty": "medium",
+        "points": 12,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 1,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-09",
+        "title": "Activity history attribution",
+        "difficulty": "hard",
+        "points": 13,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 1,
+        "status": "FAIL"
+      },
+      {
+        "id": "ISSUE-10",
+        "title": "Cross-project and cross-user data isolation",
+        "difficulty": "hard",
+        "points": 15,
+        "awarded": 0,
+        "passed": 0,
+        "total": 1,
+        "missing": 1,
+        "status": "FAIL"
+      }
+    ],
+    "regression": {
+      "passed": 0,
+      "total": 21,
+      "failures": 21,
+      "penalty": 20
+    },
+    "ungrouped": 0
+  },
+  "tests": [],
+  "suiteErrors": [
+    {
+      "file": "server",
+      "message": "Test runner failed to start.\nError: Jest: Got error running globalSetup - C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\evaluation\\checks\\support\\globalSetup.js, reason: EPERM: operation not permitted, open 'C:\\Users\\suyas\\package.json'\n    at Object.openSync (node:fs:559:18)\n    at readFileSync (node:fs:443:35)\n    at findPackageJson (C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\mongodb-memory-server-core\\lib\\util\\resolveConfig.js:80:58)\n    at Object.<anonymous> (C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\mongodb-memory-server-core\\lib\\util\\resolveConfig.js:173:1)\n    at Module._compile (node:internal/modules/cjs/loader:1761:14)\n    at node:internal/modules/cjs/loader:1893:10\n    at Object.newLoader (C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\pirates\\lib\\index.js:134:7)\n    at Module.load (node:internal/modules/cjs/loader:1481:32)\n    at Module._load (node:internal/modules/cjs/loader:1300:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n"
+    },
+    {
+      "file": "client",
+      "message": "Test runner failed to start.\nFAIL evaluation/checks/client/issue-03.client.test.jsx\n  ● Test suite failed to run\n\n    Cannot find module 'aria-query' from 'node_modules/@testing-library/jest-dom/dist/matchers-98b869c1.js'\n\n    Require stack:\n      node_modules/@testing-library/jest-dom/dist/matchers-98b869c1.js\n      node_modules/@testing-library/jest-dom/dist/index.js\n      evaluation/checks/support/jestDom.js\n\n    > 1 | require('@testing-library/jest-dom');\n        | ^\n      2 |\n\n      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)\n      at Object.<anonymous> (node_modules/@testing-library/jest-dom/dist/matchers-98b869c1.js:6:17)\n      at Object.<anonymous> (node_modules/@testing-library/jest-dom/dist/index.js:3:16)\n      at Object.require (evaluation/checks/support/jestDom.js:1:1)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        8.925 s\nError: Cannot find module 'graceful-fs'\nRequire stack:\n- C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\@jest\\core\\build\\runJest.js\n- C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\@jest\\core\\build\\cli\\index.js\n- C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\@jest\\core\\build\\index.js\n- C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\jest-cli\\build\\run.js\n- C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\jest-cli\\build\\index.js\n- C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\jest-cli\\bin\\jest.js\n- C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\jest\\bin\\jest.js\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1421:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)\n    at Module._load (node:internal/modules/cjs/loader:1227:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)\n    at Module.require (node:internal/modules/cjs/loader:1504:12)\n    at require (node:internal/modules/helpers:152:16)\n    at fs (C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\@jest\\core\\build\\runJest.js:36:40)\n    at processResults (C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\@jest\\core\\build\\runJest.js:192:7)\n    at runJest (C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\@jest\\core\\build\\runJest.js:382:9)\n    at _run10000 (C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\@jest\\core\\build\\cli\\index.js:343:7)\n    at runCLI (C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\@jest\\core\\build\\cli\\index.js:198:3)\n    at Object.run (C:\\Users\\suyas\\Desktop\\AI Sprint\\taskflow-debug-challenge\\node_modules\\jest-cli\\build\\run.js:130:37)\n"
+    }
+  ],
+  "scoreCard": {
+    "firstRunAt": "2026-12-02T09:54:54.540Z"
+  },
+  "collector": {
+    "attempted": false
+  }
+}
