@@ -18,6 +18,12 @@ breaking anything else.
 
 ---
 
+## Score Card (team03 — 100 / 100)
+
+![Score Card](docs/score-card.png)
+
+---
+
 ## Contents
 
 1. [Quick start (if you have done this before)](#1-quick-start)
