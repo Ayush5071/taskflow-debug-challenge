@@ -1,0 +1,97 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT
+========================================================================
+Run ID        : 20261202145902-a7df828a
+Team          : team04 (variant V00-SHARED)
+Started       : 2026-12-02T09:29:02.866Z
+Finished      : 2026-12-02T09:29:19.016Z (16.1s)
+Integrity     : evaluation files unmodified
+
+ISSUE-01  Authentication and session handling          PARTIAL  1/2  0/5
+   [FAIL] a token stops working after the user signs out (38 ms)
+          Check: expect(after.status).toBe(401);
+          Expected: 401
+          Received: 200
+          Test:  evaluation/checks/server/issue-01.session.test.js:15
+   [PASS] an expired token is rejected (15 ms)
+ISSUE-02  Task creation and persistence                FAIL     0/1  0/5
+   [FAIL] a created task can be read back with the values that were submitted (34 ms)
+          Check: expect(created.status).toBe(201);
+          Expected: 201
+          Received: 500
+          Test:  evaluation/checks/server/issue-02.task-create.test.js:16
+ISSUE-03  Combined task filtering                      PARTIAL  1/2  0/8
+   [FAIL] status + priority filters return only tasks matching both (37 ms)
+          Check: expect(res.status).toBe(200);
+          Expected: 200
+          Received: 500
+          Test:  evaluation/checks/server/issue-03.filtering.test.js:21
+   [PASS] the task list request carries every selected filter (2 ms)
+ISSUE-04  Project role-based access control            PARTIAL  1/2  0/10
+   [PASS] a regular member cannot delete a task (48 ms)
+   [FAIL] an admin can delete a task (17 ms)
+          Check: expect(res.status).toBe(204);
+          Expected: 204
+          Received: 500
+          Test:  evaluation/checks/server/issue-04.rbac.test.js:22
+ISSUE-05  Membership validation for task assignment    FAIL     0/2  0/10
+   [FAIL] a task cannot be reassigned to someone outside the project (47 ms)
+          Check: expect(res.status).toBe(400);
+          Expected: 400
+          Received: 500
+          Test:  evaluation/checks/server/issue-05.assignment.test.js:17
+   [FAIL] creating a task for a non-member is rejected (29 ms)
+          Check: expect(res.status).toBe(400);
+          Expected: 400
+          Received: 500
+          Test:  evaluation/checks/server/issue-05.assignment.test.js:28
+ISSUE-06  Pagination consistency                       FAIL     0/1  0/10
+   [FAIL] walking every page returns each task exactly once (42 ms)
+          Check: expect(first.status).toBe(200);
+          Expected: 200
+          Received: 500
+          Test:  evaluation/checks/server/issue-06.pagination.test.js:19
+ISSUE-07  Dashboard analytics                          PASS     2/2  12/12
+   [PASS] summary counts reflect the project tasks (42 ms)
+   [PASS] the 7-day completion trend counts recently completed tasks (22 ms)
+ISSUE-08  Concurrent task updates                      FAIL     0/1  0/12
+   [FAIL] of several simultaneous edits based on the same version, only one wins (56 ms)
+          Check: expect(statuses.filter((s) => s === 200)).toHaveLength(1);
+          Expected length: 1
+          Received length: 0
+          Received array:  []
+          Test:  evaluation/checks/server/issue-08.concurrency.test.js:21
+ISSUE-09  Activity history attribution                 FAIL     0/1  0/13
+   [FAIL] the person who edits a task is recorded as the actor, with the change (85 ms)
+          Check: expect(res.status).toBe(200);
+          Expected: 200
+          Received: 500
+          Test:  evaluation/checks/server/issue-09.activity.test.js:17
+ISSUE-10  Cross-project and cross-user data isolation  FAIL     0/1  0/15
+   [FAIL] a task from another project cannot be modified through my project URL (46 ms)
+          Check: expect(res.status).toBe(404);
+          Expected: 404
+          Received: 500
+          Test:  evaluation/checks/server/issue-10.isolation.test.js:18
+CORE      Core regression 15/21  penalty -12
+   [FAIL] a task can be fetched through its own project only  (evaluation/checks/server/core.test.js:105)
+   [FAIL] task list returns assigned tasks newest first with pagination metadata  (evaluation/checks/server/core.test.js:120)
+   [FAIL] task input is validated  (evaluation/checks/server/core.test.js:131)
+   [FAIL] a task update with the current version succeeds and bumps the version  (evaluation/checks/server/core.test.js:139)
+   [FAIL] activity feed is available to members  (evaluation/checks/server/core.test.js:148)
+   [FAIL] my tasks lists tasks assigned to me  (evaluation/checks/server/core.test.js:169)
+------------------------------------------------------------------------
+PROVISIONAL SCORE: 0 / 100
+
++------------------------------------------------------+
+|  SCORE CARD  -  show this screen to the coordinator  |
+|                                                      |
+|  Team           : team04                             |
+|  Score          : 0 / 100                            |
+|  Issues fixed   : 1 / 10  (07)                       |
+|  Core checks    : 15 / 21  (-12 pts)                 |
+|  Date and time  : 2/12/2026 2:59:19 pm               |
+|  Time since your first run : 19 min                  |
+|  Run ID         : 20261202145902-a7df828a            |
++------------------------------------------------------+
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.
