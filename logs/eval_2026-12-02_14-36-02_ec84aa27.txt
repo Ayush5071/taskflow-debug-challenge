@@ -1,0 +1,20 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-01)
+========================================================================
+Run ID        : 20261202143602-ec84aa27
+Team          : team01 (variant V00-SHARED)
+Started       : 2026-12-02T09:06:02.408Z
+Finished      : 2026-12-02T09:06:09.328Z (6.9s)
+Integrity     : evaluation files unmodified
+Audit notes   : project ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry; history ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry
+
+ISSUE-01  Authentication and session handling          PARTIAL  1/2  0/5
+   [FAIL] a token stops working after the user signs out (134 ms)
+          Check: expect(after.status).toBe(401);
+          Expected: 401
+          Received: 200
+          Test:  evaluation/checks/server/issue-01.session.test.js:15
+   [PASS] an expired token is rejected (32 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

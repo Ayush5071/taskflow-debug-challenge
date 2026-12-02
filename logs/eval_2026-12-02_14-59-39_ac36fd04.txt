@@ -1,0 +1,21 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-01, ISSUE-02, ISSUE-03)
+========================================================================
+Run ID        : 20261202145939-ac36fd04
+Team          : team01 (variant V00-SHARED)
+Started       : 2026-12-02T09:29:39.046Z
+Finished      : 2026-12-02T09:29:47.340Z (8.3s)
+Integrity     : evaluation files unmodified
+Audit notes   : project ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry; history ledger: entry 2 (20261202143246-036d8e72) does not link to the previous entry
+
+ISSUE-01  Authentication and session handling          PASS     2/2  5/5
+   [PASS] a token stops working after the user signs out (138 ms)
+   [PASS] an expired token is rejected (31 ms)
+ISSUE-02  Task creation and persistence                PASS     1/1  5/5
+   [PASS] a created task can be read back with the values that were submitted (101 ms)
+ISSUE-03  Combined task filtering                      PASS     2/2  8/8
+   [PASS] status + priority filters return only tasks matching both (72 ms)
+   [PASS] the task list request carries every selected filter (4 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.
