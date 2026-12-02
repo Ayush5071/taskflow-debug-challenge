@@ -101,7 +101,7 @@ function buildTaskFilter(projectId, query, currentUserId) {
     conditions.push({ $or: [{ title: pattern }, { description: pattern }] });
   }
 
-  if (conditions.length) filter.$or = conditions;
+  if (conditions.length) filter.$and = conditions;
   return filter;
 }
 
@@ -130,7 +130,7 @@ async function listTasks(project, query, currentUserId) {
           pipeline: [{ $project: { name: 1, email: 1, avatarColor: 1 } }],
         },
       },
-      { $unwind: '$assignee' },
+      { $unwind: { path: '$assignee', preserveNullAndEmptyArrays: true } },
       {
         $lookup: {
           from: 'users',
@@ -144,7 +144,7 @@ async function listTasks(project, query, currentUserId) {
     ]),
   ]);
 
-  const totalPages = Math.floor(total / limit);
+  const totalPages = Math.ceil(total / limit);
   return {
     data: rows.map(toTaskDTO),
     pagination: {
@@ -226,7 +226,10 @@ async function updateTask({ project, taskId, actor, body }) {
   }
 
   let updates = normaliseTaskInput(pick(body, UPDATABLE_FIELDS));
-  if ('assignee' in updates) await ensureUserExists(updates.assignee);
+  if ('assignee' in updates) {
+    await ensureUserExists(updates.assignee);
+    validateAssignee(project, updates.assignee);
+  }
   updates = applyStatusTransition(updates, task.status);
 
   const before = task;

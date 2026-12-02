@@ -1,0 +1,96 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT
+========================================================================
+Run ID        : 20261202153345-561351b3
+Team          : team05 (variant V00-SHARED)
+Started       : 2026-12-02T10:03:45.833Z
+Finished      : 2026-12-02T10:04:06.360Z (20.5s)
+Integrity     : evaluation files unmodified
+
+ISSUE-01  Authentication and session handling          PARTIAL  1/2  0/5
+   [FAIL] a token stops working after the user signs out (55 ms)
+          Check: expect(after.status).toBe(401);
+          Expected: 401
+          Received: 200
+          Test:  evaluation/checks/server/issue-01.session.test.js:15
+   [PASS] an expired token is rejected (23 ms)
+ISSUE-02  Task creation and persistence                PASS     1/1  5/5
+   [PASS] a created task can be read back with the values that were submitted (92 ms)
+ISSUE-03  Combined task filtering                      PARTIAL  1/2  0/8
+   [FAIL] status + priority filters return only tasks matching both (57 ms)
+          Check: expect(res.body.data.map((t) => t.title)).toEqual(['todo-high']);
+          - Expected  - 0
+          + Received  + 2
+          Array [
+          +   "done-high",
+          +   "todo-low",
+          "todo-high",
+          ]
+          Test:  evaluation/checks/server/issue-03.filtering.test.js:22
+   [PASS] the task list request carries every selected filter (2 ms)
+ISSUE-04  Project role-based access control            PARTIAL  1/2  0/10
+   [FAIL] a regular member cannot delete a task (67 ms)
+          Check: expect(res.status).toBe(403);
+          Expected: 403
+          Received: 204
+          Test:  evaluation/checks/server/issue-04.rbac.test.js:13
+   [PASS] an admin can delete a task (26 ms)
+ISSUE-05  Membership validation for task assignment    PARTIAL  1/2  0/10
+   [FAIL] a task cannot be reassigned to someone outside the project (74 ms)
+          Check: expect(res.status).toBe(400);
+          Expected: 400
+          Received: 200
+          Test:  evaluation/checks/server/issue-05.assignment.test.js:17
+   [PASS] creating a task for a non-member is rejected (39 ms)
+ISSUE-06  Pagination consistency                       FAIL     0/1  0/10
+   [FAIL] walking every page returns each task exactly once (68 ms)
+          Check: expect(first.body.pagination.totalPages).toBe(5);
+          Expected: 5
+          Received: 4
+          Test:  evaluation/checks/server/issue-06.pagination.test.js:21
+ISSUE-07  Dashboard analytics                          FAIL     0/2  0/12
+   [FAIL] summary counts reflect the project tasks (151 ms)
+          Check: expect(summary.total).toBe(3);
+          Expected: 3
+          Received: 0
+          Test:  evaluation/checks/server/issue-07.dashboard.test.js:16
+   [FAIL] the 7-day completion trend counts recently completed tasks (49 ms)
+          Check: expect(entry.count).toBe(1);
+          Expected: 1
+          Received: 0
+          Test:  evaluation/checks/server/issue-07.dashboard.test.js:33
+ISSUE-08  Concurrent task updates                      FAIL     0/1  0/12
+   [FAIL] of several simultaneous edits based on the same version, only one wins (124 ms)
+          Check: expect(statuses.filter((s) => s === 200)).toHaveLength(1);
+          Expected length: 1
+          Received length: 4
+          Received array:  [200, 200, 200, 200]
+          Test:  evaluation/checks/server/issue-08.concurrency.test.js:21
+ISSUE-09  Activity history attribution                 FAIL     0/1  0/13
+   [FAIL] the person who edits a task is recorded as the actor, with the change (85 ms)
+          Check: expect(entry.actor.id).toBe(member.id);
+          Expected: "6b0fed0ac0b26e9e0c3e750e"
+          Received: "6b0fed0ac0b26e9e0c3e750a"
+          Test:  evaluation/checks/server/issue-09.activity.test.js:22
+ISSUE-10  Cross-project and cross-user data isolation  FAIL     0/1  0/15
+   [FAIL] a task from another project cannot be modified through my project URL (70 ms)
+          Check: expect(res.status).toBe(404);
+          Expected: 404
+          Received: 200
+          Test:  evaluation/checks/server/issue-10.isolation.test.js:18
+CORE      Core regression 21/21  penalty -0
+------------------------------------------------------------------------
+PROVISIONAL SCORE: 5 / 100
+
++------------------------------------------------------+
+|  SCORE CARD  -  show this screen to the coordinator  |
+|                                                      |
+|  Team           : team05                             |
+|  Score          : 5 / 100                            |
+|  Issues fixed   : 1 / 10  (02)                       |
+|  Core checks    : 21 / 21                            |
+|  Date and time  : 2/12/2026 3:34:06 pm               |
+|  Time since your first run : 54 min                  |
+|  Run ID         : 20261202153345-561351b3            |
++------------------------------------------------------+
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.
