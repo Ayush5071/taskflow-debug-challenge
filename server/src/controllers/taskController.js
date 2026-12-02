@@ -58,7 +58,7 @@ const updateTask = asyncHandler(async (req, res) => {
 });
 
 const deleteTask = asyncHandler(async (req, res) => {
-  const task = await taskService.findTask(req.params.taskId);
+  const task = await taskService.findTask(req.params.taskId, req.project._id);
   await task.deleteOne();
   await recordActivity({ ...taskActivityContext(task), actor: req.user._id, action: 'task.deleted' });
   res.status(204).end();

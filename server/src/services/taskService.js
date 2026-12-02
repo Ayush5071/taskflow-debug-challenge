@@ -162,9 +162,11 @@ async function listTasks(project, query, currentUserId) {
 /* Lookups & validation                                                */
 /* ------------------------------------------------------------------ */
 
-async function findTask(taskId) {
+async function findTask(taskId, projectId) {
   if (!isValidId(taskId)) throw notFound('Task not found');
-  const task = await Task.findById(taskId);
+  const filter = { _id: taskId };
+  if (projectId) filter.project = projectId;
+  const task = await Task.findOne(filter);
   if (!task) throw notFound('Task not found');
   return task;
 }
@@ -213,7 +215,7 @@ function applyStatusTransition(updates, currentStatus) {
  * The client must send the `version` it last read; a mismatch yields 409.
  */
 async function updateTask({ project, taskId, actor, body }) {
-  const task = await findTask(taskId);
+  const task = await findTask(taskId, project._id);
   const { version } = body;
 
   if (!Number.isInteger(version)) {
@@ -226,24 +228,41 @@ async function updateTask({ project, taskId, actor, body }) {
   }
 
   let updates = normaliseTaskInput(pick(body, UPDATABLE_FIELDS));
-  if ('assignee' in updates) await ensureUserExists(updates.assignee);
+  if ('assignee' in updates) {
+    validateAssignee(project, updates.assignee); // ISSUE-05: must be a current member
+    await ensureUserExists(updates.assignee);
+  }
   updates = applyStatusTransition(updates, task.status);
 
-  const before = task;
-  task.set(updates);
-  task.version += 1;
-  await task.save();
+  const before = task.toObject(); // snapshot; ISSUE-09 (before was the same object as task)
 
-  const changes = diffFields(before, task, Object.keys(updates).filter((f) => f !== 'completedAt'));
-  await recordActivity({
-    actor: actor._id,
-    action: 'task.updated',
-    changes,
-    ...taskActivityContext(task),
-  });
+  // ISSUE-08: atomic compare-and-set on version
+  const updated = await Task.findOneAndUpdate(
+    { _id: task._id, project: project._id, version },
+    { $set: updates, $inc: { version: 1 } },
+    { new: true, runValidators: true }
+  );
+  if (!updated) {
+    const current = await Task.findById(task._id).select('version');
+    throw conflict('This task was changed by someone else. Reload it and try again.', 'VERSION_CONFLICT', {
+      currentVersion: current ? current.version : null,
+    });
+  }
 
-  return task;
+  const changes = diffFields(before, updated, Object.keys(updates).filter((f) => f !== 'completedAt'));
+  const hasChanges = Array.isArray(changes) ? changes.length > 0 : Object.keys(changes || {}).length > 0;
+  if (hasChanges) {
+    await recordActivity({
+      actor: actor._id,
+      action: 'task.updated',
+      changes,
+      ...taskActivityContext(updated),
+    });
+  }
+
+  return updated;
 }
+
 
 module.exports = {
   SORTABLE_FIELDS,
