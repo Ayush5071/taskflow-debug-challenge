@@ -1,25 +1,46 @@
-const mongoose = require('mongoose');
-const config = require('../config/env');
-const { Task, User } = require('../models');
-const { badRequest, notFound, conflict, isValidId, pick } = require('../utils/http');
-const { escapeRegex } = require('../utils/http');
-const { diffFields, recordActivity, taskActivityContext } = require('./activityService');
+const mongoose = require("mongoose");
+const config = require("../config/env");
+const { Task, User } = require("../models");
+const {
+  badRequest,
+  notFound,
+  conflict,
+  isValidId,
+  pick,
+} = require("../utils/http");
+const { escapeRegex } = require("../utils/http");
+const {
+  diffFields,
+  recordActivity,
+  taskActivityContext,
+} = require("./activityService");
 
-const SORTABLE_FIELDS = ['createdAt', 'updatedAt', 'dueDate', 'title'];
-const UPDATABLE_FIELDS = ['title', 'description', 'status', 'priority', 'assignee', 'dueDate', 'labels'];
-const USER_SUMMARY_FIELDS = 'name email avatarColor';
+const SORTABLE_FIELDS = ["createdAt", "updatedAt", "dueDate", "title"];
+const UPDATABLE_FIELDS = [
+  "title",
+  "description",
+  "status",
+  "priority",
+  "assignee",
+  "dueDate",
+  "labels",
+];
+const USER_SUMMARY_FIELDS = "name email avatarColor";
 
 /* ------------------------------------------------------------------ */
 /* Serialisation                                                       */
 /* ------------------------------------------------------------------ */
 
 function toTaskDTO(task) {
-  const obj = typeof task.toObject === 'function' ? task.toObject({ depopulate: false }) : task;
+  const obj =
+    typeof task.toObject === "function"
+      ? task.toObject({ depopulate: false })
+      : task;
   return {
     id: String(obj._id),
     project: String(obj.project?._id || obj.project),
     title: obj.title,
-    description: obj.description || '',
+    description: obj.description || "",
     status: obj.status,
     priority: obj.priority,
     assignee: User.toSummary(obj.assignee),
@@ -39,12 +60,14 @@ function toTaskDTO(task) {
 
 function parseList(raw, allowed, field) {
   const values = String(raw)
-    .split(',')
+    .split(",")
     .map((v) => v.trim())
     .filter(Boolean);
   const invalid = values.filter((v) => !allowed.includes(v));
   if (invalid.length) {
-    throw badRequest(`Invalid ${field} filter`, [{ field, message: `Allowed values: ${allowed.join(', ')}` }]);
+    throw badRequest(`Invalid ${field} filter`, [
+      { field, message: `Allowed values: ${allowed.join(", ")}` },
+    ]);
   }
   return values;
 }
@@ -62,11 +85,13 @@ function parsePagination(query) {
 }
 
 function parseSort(raw) {
-  const value = typeof raw === 'string' && raw ? raw : '-createdAt';
-  const direction = value.startsWith('-') ? -1 : 1;
-  const field = value.replace(/^-/, '');
+  const value = typeof raw === "string" && raw ? raw : "-createdAt";
+  const direction = value.startsWith("-") ? -1 : 1;
+  const field = value.replace(/^-/, "");
   if (!SORTABLE_FIELDS.includes(field)) {
-    throw badRequest('Invalid sort field', [{ field: 'sort', message: `Allowed: ${SORTABLE_FIELDS.join(', ')}` }]);
+    throw badRequest("Invalid sort field", [
+      { field: "sort", message: `Allowed: ${SORTABLE_FIELDS.join(", ")}` },
+    ]);
   }
   return { [field]: direction, _id: direction };
 }
@@ -80,28 +105,38 @@ function buildTaskFilter(projectId, query, currentUserId) {
   const conditions = [];
 
   if (query.status) {
-    conditions.push({ status: { $in: parseList(query.status, Task.STATUSES, 'status') } });
+    conditions.push({
+      status: { $in: parseList(query.status, Task.STATUSES, "status") },
+    });
   }
   if (query.priority) {
-    conditions.push({ priority: { $in: parseList(query.priority, Task.PRIORITIES, 'priority') } });
+    conditions.push({
+      priority: { $in: parseList(query.priority, Task.PRIORITIES, "priority") },
+    });
   }
   if (query.assignee) {
-    if (query.assignee === 'unassigned') {
+    if (query.assignee === "unassigned") {
       conditions.push({ assignee: null });
-    } else if (query.assignee === 'me') {
-      conditions.push({ assignee: new mongoose.Types.ObjectId(String(currentUserId)) });
+    } else if (query.assignee === "me") {
+      conditions.push({
+        assignee: new mongoose.Types.ObjectId(String(currentUserId)),
+      });
     } else if (isValidId(query.assignee)) {
-      conditions.push({ assignee: new mongoose.Types.ObjectId(query.assignee) });
+      conditions.push({
+        assignee: new mongoose.Types.ObjectId(query.assignee),
+      });
     } else {
-      throw badRequest('Invalid assignee filter', [{ field: 'assignee', message: 'Must be an id, "me" or "unassigned"' }]);
+      throw badRequest("Invalid assignee filter", [
+        { field: "assignee", message: 'Must be an id, "me" or "unassigned"' },
+      ]);
     }
   }
-  if (typeof query.q === 'string' && query.q.trim()) {
-    const pattern = new RegExp(escapeRegex(query.q.trim().slice(0, 100)), 'i');
+  if (typeof query.q === "string" && query.q.trim()) {
+    const pattern = new RegExp(escapeRegex(query.q.trim().slice(0, 100)), "i");
     conditions.push({ $or: [{ title: pattern }, { description: pattern }] });
   }
 
-  if (conditions.length) filter.$or = conditions;
+  if (conditions.length) filter.$and = conditions;
   return filter;
 }
 
@@ -123,24 +158,24 @@ async function listTasks(project, query, currentUserId) {
       { $limit: limit },
       {
         $lookup: {
-          from: 'users',
-          localField: 'assignee',
-          foreignField: '_id',
-          as: 'assignee',
+          from: "users",
+          localField: "assignee",
+          foreignField: "_id",
+          as: "assignee",
           pipeline: [{ $project: { name: 1, email: 1, avatarColor: 1 } }],
         },
       },
-      { $unwind: '$assignee' },
+      { $unwind: "$assignee" },
       {
         $lookup: {
-          from: 'users',
-          localField: 'reporter',
-          foreignField: '_id',
-          as: 'reporter',
+          from: "users",
+          localField: "reporter",
+          foreignField: "_id",
+          as: "reporter",
           pipeline: [{ $project: { name: 1, email: 1, avatarColor: 1 } }],
         },
       },
-      { $unwind: { path: '$reporter', preserveNullAndEmptyArrays: true } },
+      { $unwind: { path: "$reporter", preserveNullAndEmptyArrays: true } },
     ]),
   ]);
 
@@ -163,44 +198,56 @@ async function listTasks(project, query, currentUserId) {
 /* ------------------------------------------------------------------ */
 
 async function findTask(taskId) {
-  if (!isValidId(taskId)) throw notFound('Task not found');
+  if (!isValidId(taskId)) throw notFound("Task not found");
   const task = await Task.findById(taskId);
-  if (!task) throw notFound('Task not found');
+  if (!task) throw notFound("Task not found");
   return task;
 }
 
 /** The assignee of a task must be a member of the task's project. */
 function validateAssignee(project, assigneeId) {
-  if (assigneeId === undefined || assigneeId === null || assigneeId === '') return;
+  if (assigneeId === undefined || assigneeId === null || assigneeId === "")
+    return;
   if (!project.findMember(assigneeId)) {
-    throw badRequest('Assignee must be a member of this project', [
-      { field: 'assignee', message: 'User is not a member of this project' },
+    throw badRequest("Assignee must be a member of this project", [
+      { field: "assignee", message: "User is not a member of this project" },
     ]);
   }
 }
 
 async function ensureUserExists(userId) {
-  if (userId === undefined || userId === null || userId === '') return;
+  if (userId === undefined || userId === null || userId === "") return;
   const exists = await User.exists({ _id: userId });
-  if (!exists) throw badRequest('Assignee not found', [{ field: 'assignee', message: 'User does not exist' }]);
+  if (!exists)
+    throw badRequest("Assignee not found", [
+      { field: "assignee", message: "User does not exist" },
+    ]);
 }
 
 function normaliseTaskInput(input) {
   const data = { ...input };
-  if ('assignee' in data && (data.assignee === '' || data.assignee === undefined)) data.assignee = null;
-  if ('dueDate' in data) data.dueDate = data.dueDate ? new Date(data.dueDate) : null;
-  if ('labels' in data && Array.isArray(data.labels)) {
-    data.labels = [...new Set(data.labels.map((l) => l.trim()).filter(Boolean))];
+  if (
+    "assignee" in data &&
+    (data.assignee === "" || data.assignee === undefined)
+  )
+    data.assignee = null;
+  if ("dueDate" in data)
+    data.dueDate = data.dueDate ? new Date(data.dueDate) : null;
+  if ("labels" in data && Array.isArray(data.labels)) {
+    data.labels = [
+      ...new Set(data.labels.map((l) => l.trim()).filter(Boolean)),
+    ];
   }
-  if (typeof data.title === 'string') data.title = data.title.trim();
+  if (typeof data.title === "string") data.title = data.title.trim();
   return data;
 }
 
 /** Keep `completedAt` consistent with status transitions. */
 function applyStatusTransition(updates, currentStatus) {
-  if (!('status' in updates) || updates.status === currentStatus) return updates;
-  if (updates.status === 'done') return { ...updates, completedAt: new Date() };
-  if (currentStatus === 'done') return { ...updates, completedAt: null };
+  if (!("status" in updates) || updates.status === currentStatus)
+    return updates;
+  if (updates.status === "done") return { ...updates, completedAt: new Date() };
+  if (currentStatus === "done") return { ...updates, completedAt: null };
   return updates;
 }
 
@@ -217,16 +264,22 @@ async function updateTask({ project, taskId, actor, body }) {
   const { version } = body;
 
   if (!Number.isInteger(version)) {
-    throw badRequest('version is required', [{ field: 'version', message: 'Send the version you last read' }]);
+    throw badRequest("version is required", [
+      { field: "version", message: "Send the version you last read" },
+    ]);
   }
   if (version !== task.version) {
-    throw conflict('This task was changed by someone else. Reload it and try again.', 'VERSION_CONFLICT', {
-      currentVersion: task.version,
-    });
+    throw conflict(
+      "This task was changed by someone else. Reload it and try again.",
+      "VERSION_CONFLICT",
+      {
+        currentVersion: task.version,
+      },
+    );
   }
 
   let updates = normaliseTaskInput(pick(body, UPDATABLE_FIELDS));
-  if ('assignee' in updates) await ensureUserExists(updates.assignee);
+  if ("assignee" in updates) await ensureUserExists(updates.assignee);
   updates = applyStatusTransition(updates, task.status);
 
   const before = task;
@@ -234,10 +287,14 @@ async function updateTask({ project, taskId, actor, body }) {
   task.version += 1;
   await task.save();
 
-  const changes = diffFields(before, task, Object.keys(updates).filter((f) => f !== 'completedAt'));
+  const changes = diffFields(
+    before,
+    task,
+    Object.keys(updates).filter((f) => f !== "completedAt"),
+  );
   await recordActivity({
     actor: actor._id,
-    action: 'task.updated',
+    action: "task.updated",
     changes,
     ...taskActivityContext(task),
   });
