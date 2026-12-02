@@ -30,7 +30,7 @@ const createTask = asyncHandler(async (req, res) => {
     reporter: req.user._id,
     completedAt: data.status === 'done' ? new Date() : null,
   });
-  await task.validate();
+  await task.save();
 
   await recordActivity({ ...taskActivityContext(task), actor: req.user._id, action: 'task.created' });
   await populateTask(task);
@@ -58,10 +58,25 @@ const updateTask = asyncHandler(async (req, res) => {
 });
 
 const deleteTask = asyncHandler(async (req, res) => {
-  const task = await taskService.findTask(req.params.taskId);
+  const { taskId } = req.params;
+
+  if (!isValidId(taskId)) throw notFound('Task not found');
+
+  const task = await Task.findOne({
+    _id: taskId,
+    project: req.project._id,
+  });
+
+  if (!task) throw notFound('Task not found');
+
   await task.deleteOne();
-  await recordActivity({ ...taskActivityContext(task), actor: req.user._id, action: 'task.deleted' });
+
+  await recordActivity({
+    ...taskActivityContext(task),
+    actor: req.user._id,
+    action: 'task.deleted',
+  });
+
   res.status(204).end();
 });
-
 module.exports = { listTasks, createTask, getTask, updateTask, deleteTask };

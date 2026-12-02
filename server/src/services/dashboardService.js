@@ -37,7 +37,7 @@ async function getProjectDashboard(projectId, now = new Date()) {
         total: [{ $count: 'count' }],
         byStatus: [{ $group: { _id: '$status', count: { $sum: 1 } } }],
         byPriority: [{ $group: { _id: '$priority', count: { $sum: 1 } } }],
-        overdue: [{ $match: { dueDate: { $ne: null, $lt: now } } }, { $count: 'count' }],
+        overdue: [{ $match: { dueDate: { $ne: null, $lt: now },status: { $ne: 'done' } } }, { $count: 'count' }],
         dueThisWeek: [
           { $match: { status: { $ne: 'done' }, dueDate: { $gte: now, $lte: weekAhead } } },
           { $count: 'count' },
