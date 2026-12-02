@@ -1,0 +1,20 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-06)
+========================================================================
+Run ID        : 20261202152455-5178fcc5
+Team          : team10 (variant V00-SHARED)
+Started       : 2026-12-02T09:54:55.193Z
+Finished      : 2026-12-02T09:55:04.038Z (8.8s)
+Integrity     : evaluation files unmodified
+Audit notes   : project ledger: entry 2 (20261202150341-cb9756be) does not link to the previous entry; project ledger: entry 3 (20261202143431-47f795a4) does not link to the previous entry; history ledger: entry 2 (20261202150341-cb9756be) does not link to the previous entry; history ledger: entry 3 (20261202143431-47f795a4) does not link to the previous entry
+
+ISSUE-06  Pagination consistency                       FAIL     0/1  0/10
+   [FAIL] walking every page returns each task exactly once (337 ms)
+          Check: expect(seen).toHaveLength(23);
+          Expected length: 23
+          Received length: 17
+          Received array:  ["6b0feaf69fbe022b186ce7ea", "6b0feaf69fbe022b186ce7e9", "6b0feaf69fbe022b186ce7e7", "6b0feaf69fbe022b186ce7e6", "6b0feaf69fbe022b186ce7e5", "6b0feaf69fbe022b186ce7e3", "6b0feaf69fbe022b186ce7e2", "6b0feaf69fbe022b186ce7e1", "6b0feaf69fbe022b186ce7df", "6b0feaf69fbe022b186ce7de", …]
+          Test:  evaluation/checks/server/issue-06.pagination.test.js:28
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

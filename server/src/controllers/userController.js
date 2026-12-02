@@ -1,7 +1,7 @@
 const { User, Task, Project } = require('../models');
 const { signAccessToken } = require('../services/tokenService');
 const { toTaskDTO, parseList } = require('../services/taskService');
-const { asyncHandler, pick, unauthorized, isValidId } = require('../utils/http');
+const { asyncHandler, pick, unauthorized } = require('../utils/http');
 
 const getProfile = (req, res) => {
   res.json({ user: req.user });
@@ -30,14 +30,15 @@ const changePassword = asyncHandler(async (req, res) => {
 });
 
 /**
- * Tasks assigned to the current user across the projects they belong to.
+ * Tasks assigned to the current user across the projects they currently belong to.
  * Optional `status` filter (comma separated).
  */
 const myTasks = asyncHandler(async (req, res) => {
-  const assigneeId =
-    typeof req.query.assignee === 'string' && isValidId(req.query.assignee) ? req.query.assignee : req.user._id;
-
-  const filter = { assignee: assigneeId };
+  const memberProjects = await Project.find({ 'members.user': req.user._id }).select('_id');
+  const filter = {
+    assignee: req.user._id,
+    project: { $in: memberProjects.map((p) => p._id) },
+  };
   if (req.query.status) filter.status = { $in: parseList(req.query.status, Task.STATUSES, 'status') };
 
   const tasks = await Task.find(filter)

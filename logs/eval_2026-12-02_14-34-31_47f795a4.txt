@@ -1,0 +1,83 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT
+========================================================================
+Run ID        : 20261202143431-47f795a4
+Team          : team10 (variant V00-SHARED)
+Started       : 2026-12-02T09:04:31.974Z
+Finished      : 2026-12-02T09:41:16.239Z (2204.3s)
+Integrity     : evaluation files unmodified
+
+ISSUE-01  Authentication and session handling          PASS     2/2  5/5
+   [PASS] a token stops working after the user signs out (98 ms)
+   [PASS] an expired token is rejected (29 ms)
+ISSUE-02  Task creation and persistence                PASS     1/1  5/5
+   [PASS] a created task can be read back with the values that were submitted (119 ms)
+ISSUE-03  Combined task filtering                      PASS     2/2  8/8
+   [PASS] status + priority filters return only tasks matching both (105 ms)
+   [PASS] the task list request carries every selected filter (3 ms)
+ISSUE-04  Project role-based access control            PARTIAL  1/2  0/10
+   [FAIL] a regular member cannot delete a task (115 ms)
+          Check: expect(res.status).toBe(403);
+          Expected: 403
+          Received: 204
+          Test:  evaluation/checks/server/issue-04.rbac.test.js:13
+   [PASS] an admin can delete a task (45 ms)
+ISSUE-05  Membership validation for task assignment    PARTIAL  1/2  0/10
+   [FAIL] a task cannot be reassigned to someone outside the project (129 ms)
+          Check: expect(res.status).toBe(400);
+          Expected: 400
+          Received: 200
+          Test:  evaluation/checks/server/issue-05.assignment.test.js:17
+   [PASS] creating a task for a non-member is rejected (54 ms)
+ISSUE-06  Pagination consistency                       FAIL     0/1  0/10
+   [FAIL] walking every page returns each task exactly once (278 ms)
+          Check: expect(first.body.pagination.totalPages).toBe(5);
+          Expected: 5
+          Received: 4
+          Test:  evaluation/checks/server/issue-06.pagination.test.js:21
+ISSUE-07  Dashboard analytics                          FAIL     0/2  0/12
+   [FAIL] summary counts reflect the project tasks (118 ms)
+          Check: expect(summary.total).toBe(3);
+          Expected: 3
+          Received: 0
+          Test:  evaluation/checks/server/issue-07.dashboard.test.js:16
+   [FAIL] the 7-day completion trend counts recently completed tasks (52 ms)
+          Check: expect(entry.count).toBe(1);
+          Expected: 1
+          Received: 0
+          Test:  evaluation/checks/server/issue-07.dashboard.test.js:33
+ISSUE-08  Concurrent task updates                      FAIL     0/1  0/12
+   [FAIL] of several simultaneous edits based on the same version, only one wins (175 ms)
+          Check: expect(statuses.filter((s) => s === 200)).toHaveLength(1);
+          Expected length: 1
+          Received length: 4
+          Received array:  [200, 200, 200, 200]
+          Test:  evaluation/checks/server/issue-08.concurrency.test.js:21
+ISSUE-09  Activity history attribution                 FAIL     0/1  0/13
+   [FAIL] the person who edits a task is recorded as the actor, with the change (150 ms)
+          Check: expect(entry.actor.id).toBe(member.id);
+          Expected: "6b0fe7ab089ccfb17783c628"
+          Received: "6b0fe7ab089ccfb17783c624"
+          Test:  evaluation/checks/server/issue-09.activity.test.js:22
+ISSUE-10  Cross-project and cross-user data isolation  FAIL     0/1  0/15
+   [FAIL] a task from another project cannot be modified through my project URL (136 ms)
+          Check: expect(res.status).toBe(404);
+          Expected: 404
+          Received: 200
+          Test:  evaluation/checks/server/issue-10.isolation.test.js:18
+CORE      Core regression 21/21  penalty -0
+------------------------------------------------------------------------
+PROVISIONAL SCORE: 18 / 100
+
++------------------------------------------------------+
+|  SCORE CARD  -  show this screen to the coordinator  |
+|                                                      |
+|  Team           : team10                             |
+|  Score          : 18 / 100                           |
+|  Issues fixed   : 3 / 10  (01, 02, 03)               |
+|  Core checks    : 21 / 21                            |
+|  Date and time  : 2/12/2026 3:11:16 pm               |
+|  Time since your first run : 9 min                   |
+|  Run ID         : 20261202143431-47f795a4            |
++------------------------------------------------------+
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

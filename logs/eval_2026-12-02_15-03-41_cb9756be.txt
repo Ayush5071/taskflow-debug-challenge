@@ -1,0 +1,19 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-04)
+========================================================================
+Run ID        : 20261202150341-cb9756be
+Team          : team10 (variant V00-SHARED)
+Started       : 2026-12-02T09:33:41.423Z
+Finished      : 2026-12-02T09:40:50.185Z (428.8s)
+Integrity     : evaluation files unmodified
+
+ISSUE-04  Project role-based access control            PARTIAL  1/2  0/10
+   [FAIL] a regular member cannot delete a task (297 ms)
+          Check: expect(res.status).toBe(403);
+          Expected: 403
+          Received: 204
+          Test:  evaluation/checks/server/issue-04.rbac.test.js:13
+   [PASS] an admin can delete a task (71 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.
