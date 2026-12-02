@@ -101,7 +101,7 @@ function buildTaskFilter(projectId, query, currentUserId) {
     conditions.push({ $or: [{ title: pattern }, { description: pattern }] });
   }
 
-  if (conditions.length) filter.$or = conditions;
+  if (conditions.length) filter.$and = conditions;
   return filter;
 }
 
@@ -130,7 +130,7 @@ async function listTasks(project, query, currentUserId) {
           pipeline: [{ $project: { name: 1, email: 1, avatarColor: 1 } }],
         },
       },
-      { $unwind: '$assignee' },
+      { $unwind: { path: '$assignee', preserveNullAndEmptyArrays: true } },
       {
         $lookup: {
           from: 'users',
@@ -144,7 +144,7 @@ async function listTasks(project, query, currentUserId) {
     ]),
   ]);
 
-  const totalPages = Math.floor(total / limit);
+  const totalPages = Math.ceil(total / limit);
   return {
     data: rows.map(toTaskDTO),
     pagination: {
@@ -214,6 +214,7 @@ function applyStatusTransition(updates, currentStatus) {
  */
 async function updateTask({ project, taskId, actor, body }) {
   const task = await findTask(taskId);
+  if (String(task.project) !== String(project._id)) throw notFound('Task not found');
   const { version } = body;
 
   if (!Number.isInteger(version)) {
@@ -226,23 +227,36 @@ async function updateTask({ project, taskId, actor, body }) {
   }
 
   let updates = normaliseTaskInput(pick(body, UPDATABLE_FIELDS));
-  if ('assignee' in updates) await ensureUserExists(updates.assignee);
+  if ('assignee' in updates) {
+    validateAssignee(project, updates.assignee);
+    await ensureUserExists(updates.assignee);
+  }
   updates = applyStatusTransition(updates, task.status);
 
-  const before = task;
-  task.set(updates);
-  task.version += 1;
-  await task.save();
+  // Check the version and save in ONE step, so two people can't both win
+  const updated = await Task.findOneAndUpdate(
+    { _id: task._id, version },
+    { $set: updates, $inc: { version: 1 } },
+    { new: true, runValidators: true }
+  );
+  if (!updated) {
+    const current = await Task.findById(task._id);
+    throw conflict('This task was changed by someone else. Reload it and try again.', 'VERSION_CONFLICT', {
+      currentVersion: current ? current.version : null,
+    });
+  }
 
-  const changes = diffFields(before, task, Object.keys(updates).filter((f) => f !== 'completedAt'));
-  await recordActivity({
-    actor: actor._id,
-    action: 'task.updated',
-    changes,
-    ...taskActivityContext(task),
-  });
+  const changes = diffFields(task, updated, Object.keys(updates).filter((f) => f !== 'completedAt'));
+  if (changes.length > 0) {
+    await recordActivity({
+      ...taskActivityContext(updated),
+      actor: actor._id,
+      action: 'task.updated',
+      changes,
+    });
+  }
 
-  return task;
+  return updated;
 }
 
 module.exports = {
