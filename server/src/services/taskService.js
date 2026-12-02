@@ -130,7 +130,7 @@ async function listTasks(project, query, currentUserId) {
           pipeline: [{ $project: { name: 1, email: 1, avatarColor: 1 } }],
         },
       },
-      { $unwind: '$assignee' },
+      { $unwind: { path: '$assignee', preserveNullAndEmptyArrays: true } },
       {
         $lookup: {
           from: 'users',
@@ -144,7 +144,7 @@ async function listTasks(project, query, currentUserId) {
     ]),
   ]);
 
-  const totalPages = Math.floor(total / limit);
+  const totalPages = Math.ceil(total / limit);
   return {
     data: rows.map(toTaskDTO),
     pagination: {
