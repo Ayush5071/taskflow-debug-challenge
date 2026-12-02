@@ -1,0 +1,15 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-01)
+========================================================================
+Run ID        : 20261202145752-6732a9e8
+Team          : team04 (variant V00-SHARED)
+Started       : 2026-12-02T09:27:52.402Z
+Finished      : 2026-12-02T09:27:58.677Z (6.3s)
+Integrity     : evaluation files unmodified
+
+ISSUE-01  Authentication and session handling          PASS     2/2  5/5
+   [PASS] a token stops working after the user signs out (76 ms)
+   [PASS] an expired token is rejected (17 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

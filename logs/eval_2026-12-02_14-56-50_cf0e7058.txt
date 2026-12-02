@@ -1,0 +1,18 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-09)
+========================================================================
+Run ID        : 20261202145650-cf0e7058
+Team          : team04 (variant V00-SHARED)
+Started       : 2026-12-02T09:26:50.678Z
+Finished      : 2026-12-02T09:27:01.192Z (10.5s)
+Integrity     : evaluation files unmodified
+
+ISSUE-09  Activity history attribution                 FAIL     0/1  0/13
+   [FAIL] the person who edits a task is recorded as the actor, with the change (103 ms)
+          Check: expect(res.status).toBe(200);
+          Expected: 200
+          Received: 500
+          Test:  evaluation/checks/server/issue-09.activity.test.js:17
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

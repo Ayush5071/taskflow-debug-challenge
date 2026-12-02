@@ -1,0 +1,15 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-04)
+========================================================================
+Run ID        : 20261202144826-6d08562c
+Team          : team04 (variant V00-SHARED)
+Started       : 2026-12-02T09:18:26.028Z
+Finished      : 2026-12-02T09:18:37.675Z (11.6s)
+Integrity     : evaluation files unmodified
+
+ISSUE-04  Project role-based access control            PASS     2/2  10/10
+   [PASS] a regular member cannot delete a task (204 ms)
+   [PASS] an admin can delete a task (58 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

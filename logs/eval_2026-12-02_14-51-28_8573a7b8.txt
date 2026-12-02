@@ -1,0 +1,15 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-05)
+========================================================================
+Run ID        : 20261202145128-8573a7b8
+Team          : team04 (variant V00-SHARED)
+Started       : 2026-12-02T09:21:28.093Z
+Finished      : 2026-12-02T09:21:39.990Z (11.9s)
+Integrity     : evaluation files unmodified
+
+ISSUE-05  Membership validation for task assignment    PASS     2/2  10/10
+   [PASS] a task cannot be reassigned to someone outside the project (240 ms)
+   [PASS] creating a task for a non-member is rejected (61 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

@@ -1,27 +1,55 @@
+
 const { Task } = require('../models');
 const taskService = require('../services/taskService');
-const { recordActivity, taskActivityContext } = require('../services/activityService');
-const { asyncHandler, pick, notFound, isValidId } = require('../utils/http');
+const {
+  recordActivity,
+  taskActivityContext,
+} = require('../services/activityService');
+
+const {
+  asyncHandler,
+  pick,
+  notFound,
+  isValidId,
+} = require('../utils/http');
 
 const { toTaskDTO, USER_SUMMARY_FIELDS } = taskService;
 
+// Populate assignee and reporter details
 async function populateTask(task) {
   await task.populate([
     { path: 'assignee', select: USER_SUMMARY_FIELDS },
     { path: 'reporter', select: USER_SUMMARY_FIELDS },
   ]);
+
   return task;
 }
 
+// Get all tasks
 const listTasks = asyncHandler(async (req, res) => {
-  const result = await taskService.listTasks(req.project, req.query, req.user._id);
+  const result = await taskService.listTasks(
+    req.project,
+    req.query,
+    req.user._id
+  );
+
   res.json(result);
 });
 
+// Create a new task
 const createTask = asyncHandler(async (req, res) => {
   const data = taskService.normaliseTaskInput(
-    pick(req.body, ['title', 'description', 'status', 'priority', 'assignee', 'dueDate', 'labels'])
+    pick(req.body, [
+      'title',
+      'description',
+      'status',
+      'priority',
+      'assignee',
+      'dueDate',
+      'labels',
+    ])
   );
+
   taskService.validateAssignee(req.project, data.assignee);
 
   const task = new Task({
@@ -30,22 +58,53 @@ const createTask = asyncHandler(async (req, res) => {
     reporter: req.user._id,
     completedAt: data.status === 'done' ? new Date() : null,
   });
+
+  // Validate task
   await task.validate();
 
-  await recordActivity({ ...taskActivityContext(task), actor: req.user._id, action: 'task.created' });
+  // Save task to database
+  await task.save();
+
+  // Record task creation activity
+  await recordActivity({
+    ...taskActivityContext(task),
+    actor: req.user._id,
+    action: 'task.created',
+  });
+
+  // Populate user details
   await populateTask(task);
-  res.status(201).json({ task: toTaskDTO(task) });
+
+  res.status(201).json({
+    task: toTaskDTO(task),
+  });
 });
 
+// Get a single task
 const getTask = asyncHandler(async (req, res) => {
   const { taskId } = req.params;
-  if (!isValidId(taskId)) throw notFound('Task not found');
-  const task = await Task.findOne({ _id: taskId, project: req.project._id });
-  if (!task) throw notFound('Task not found');
+
+  if (!isValidId(taskId)) {
+    throw notFound('Task not found');
+  }
+
+  const task = await Task.findOne({
+    _id: taskId,
+    project: req.project._id,
+  });
+
+  if (!task) {
+    throw notFound('Task not found');
+  }
+
   await populateTask(task);
-  res.json({ task: toTaskDTO(task) });
+
+  res.json({
+    task: toTaskDTO(task),
+  });
 });
 
+// Update an existing task
 const updateTask = asyncHandler(async (req, res) => {
   const task = await taskService.updateTask({
     project: req.project,
@@ -53,15 +112,33 @@ const updateTask = asyncHandler(async (req, res) => {
     actor: req.user,
     body: req.body,
   });
+
   await populateTask(task);
-  res.json({ task: toTaskDTO(task) });
+
+  res.json({
+    task: toTaskDTO(task),
+  });
 });
 
+// Delete a task
 const deleteTask = asyncHandler(async (req, res) => {
   const task = await taskService.findTask(req.params.taskId);
+
   await task.deleteOne();
-  await recordActivity({ ...taskActivityContext(task), actor: req.user._id, action: 'task.deleted' });
+
+  await recordActivity({
+    ...taskActivityContext(task),
+    actor: req.user._id,
+    action: 'task.deleted',
+  });
+
   res.status(204).end();
 });
 
-module.exports = { listTasks, createTask, getTask, updateTask, deleteTask };
+module.exports = {
+  listTasks,
+  createTask,
+  getTask,
+  updateTask,
+  deleteTask,
+};
