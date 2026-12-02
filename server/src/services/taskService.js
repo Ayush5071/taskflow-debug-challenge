@@ -101,7 +101,7 @@ function buildTaskFilter(projectId, query, currentUserId) {
     conditions.push({ $or: [{ title: pattern }, { description: pattern }] });
   }
 
-  if (conditions.length) filter.$or = conditions;
+  if (conditions.length) filter.$and = conditions;
   return filter;
 }
 
@@ -130,7 +130,7 @@ async function listTasks(project, query, currentUserId) {
           pipeline: [{ $project: { name: 1, email: 1, avatarColor: 1 } }],
         },
       },
-      { $unwind: '$assignee' },
+      { $unwind: { path: '$assignee', preserveNullAndEmptyArrays: true } },
       {
         $lookup: {
           from: 'users',
@@ -144,7 +144,7 @@ async function listTasks(project, query, currentUserId) {
     ]),
   ]);
 
-  const totalPages = Math.floor(total / limit);
+  const totalPages = Math.ceil(total / limit);
   return {
     data: rows.map(toTaskDTO),
     pagination: {
@@ -226,23 +226,67 @@ async function updateTask({ project, taskId, actor, body }) {
   }
 
   let updates = normaliseTaskInput(pick(body, UPDATABLE_FIELDS));
-  if ('assignee' in updates) await ensureUserExists(updates.assignee);
+
+  if ('assignee' in updates) {
+    await ensureUserExists(updates.assignee);
+    validateAssignee(project, updates.assignee);
+  }
+
   updates = applyStatusTransition(updates, task.status);
 
-  const before = task;
-  task.set(updates);
-  task.version += 1;
-  await task.save();
+  // Take an independent snapshot before updating the document.
+  const before = task.toObject();
+  const after = { ...before, ...updates };
 
-  const changes = diffFields(before, task, Object.keys(updates).filter((f) => f !== 'completedAt'));
-  await recordActivity({
-    actor: actor._id,
-    action: 'task.updated',
-    changes,
-    ...taskActivityContext(task),
-  });
+  const changes = diffFields(
+    before,
+    after,
+    Object.keys(updates).filter((field) => field !== 'completedAt')
+  );
 
-  return task;
+  // Atomically update only if the client's version is still current.
+  const updatedTask = await Task.findOneAndUpdate(
+    {
+      _id: taskId,
+      project: project._id,
+      version,
+    },
+    {
+      $set: updates,
+      $inc: { version: 1 },
+    },
+    {
+      new: true,
+      runValidators: true,
+    }
+  );
+
+  if (!updatedTask) {
+    const currentTask = await Task.findOne({
+      _id: taskId,
+      project: project._id,
+    }).select('version');
+
+    if (!currentTask) throw notFound('Task not found');
+
+    throw conflict(
+      'This task was changed by someone else. Reload it and try again.',
+      'VERSION_CONFLICT',
+      { currentVersion: currentTask.version }
+    );
+  }
+
+  // Record history only when actual fields changed.
+  if (changes.length > 0) {
+    await recordActivity({
+      ...taskActivityContext(updatedTask),
+      actor: actor._id,
+      action: 'task.updated',
+      changes,
+    });
+  }
+
+  return updatedTask;
 }
 
 module.exports = {
