@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const { Task, User } = require('../models');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -31,13 +32,21 @@ async function getProjectDashboard(projectId, now = new Date()) {
   const weekAhead = new Date(now.getTime() + 7 * DAY_MS);
 
   const [result] = await Task.aggregate([
-    { $match: { project: projectId } },
+    { $match: { project: new mongoose.Types.ObjectId(projectId) } },
     {
       $facet: {
         total: [{ $count: 'count' }],
         byStatus: [{ $group: { _id: '$status', count: { $sum: 1 } } }],
         byPriority: [{ $group: { _id: '$priority', count: { $sum: 1 } } }],
-        overdue: [{ $match: { dueDate: { $ne: null, $lt: now } } }, { $count: 'count' }],
+        overdue: [
+          {
+            $match: {
+              dueDate: { $ne: null, $lt: now },
+              status: { $ne: 'done' },
+            },
+          },
+          { $count: 'count' },
+        ],
         dueThisWeek: [
           { $match: { status: { $ne: 'done' }, dueDate: { $gte: now, $lte: weekAhead } } },
           { $count: 'count' },

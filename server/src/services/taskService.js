@@ -234,10 +234,38 @@ async function updateTask({ project, taskId, actor, body }) {
 
   updates = applyStatusTransition(updates, task.status);
 
-  const before = task;
-  task.set(updates);
-  task.version += 1;
-  await task.save();
+  const updatedTask = await Task.findOneAndUpdate(
+    {
+      _id: taskId,
+      project: project._id,
+      version,
+    },
+    {
+      $set: updates,
+      $inc: { version: 1 },
+    },
+    {
+      new: true,
+      runValidators: true,
+    }
+  );
+
+  if (!updatedTask) {
+    const currentTask = await Task.findOne({
+      _id: taskId,
+      project: project._id,
+    }).select('version');
+
+    if (!currentTask) {
+      throw notFound('Task not found');
+    }
+
+    throw conflict(
+      'This task was changed by someone else. Reload it and try again.',
+      'VERSION_CONFLICT',
+      { currentVersion: currentTask.version }
+    );
+  }
 
   const changes = diffFields(before, task, Object.keys(updates).filter((f) => f !== 'completedAt'));
   await recordActivity({
