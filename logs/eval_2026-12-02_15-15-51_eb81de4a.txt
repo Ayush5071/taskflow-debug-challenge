@@ -1,0 +1,15 @@
+TaskFlow Evaluation - PROVISIONAL LOCAL RESULT (focused run: ISSUE-03)
+========================================================================
+Run ID        : 20261202151551-eb81de4a
+Team          : unknown-team (variant V00-SHARED)
+Started       : 2026-12-02T09:45:51.310Z
+Finished      : 2026-12-02T09:46:01.041Z (9.7s)
+Integrity     : evaluation files unmodified
+
+ISSUE-03  Combined task filtering                      PASS     2/2  8/8
+   [PASS] status + priority filters return only tasks matching both (164 ms)
+   [PASS] the task list request carries every selected filter (3 ms)
+------------------------------------------------------------------------
+Focused run - no total score. Run `npm run evaluate` for the full provisional score.
+
+This score is provisional. Official results come only from the organizers' hidden evaluation.

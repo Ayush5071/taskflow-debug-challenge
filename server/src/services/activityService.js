@@ -28,12 +28,12 @@ function diffFields(before, after, fields) {
  * Common context for task-related events. `actor` defaults to the task reporter
  * for system generated events; request handlers pass the acting user explicitly.
  */
+
 function taskActivityContext(task) {
   return {
     project: task.project,
     task: task._id,
     taskTitle: task.title,
-    actor: task.reporter,
   };
 }
 

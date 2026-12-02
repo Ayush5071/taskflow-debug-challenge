@@ -346,17 +346,17 @@ The ranking during the event is **live** and based on the scores **you report**:
    ```
 2. At the end it prints a **SCORE CARD**:
    ```
-   +------------------------------------------------------+
-   |  SCORE CARD  -  show this screen to the coordinator  |
-   |                                                      |
-   |  Team           : team03                             |
-   |  Score          : 63 / 100                           |
-   |  Issues fixed   : 6 / 10  (01, 02, 03, 04, 05, 07)   |
-   |  Core checks    : 21 / 21                            |
-   |  Date and time  : 2/12/2026 11:42:10 am              |
-   |  Time since your first run : 1 h 37 min              |
-   |  Run ID         : 20261202114148-3f9a1c2e            |
-   +------------------------------------------------------+
++----------------------------------------------------------------------+
+|  SCORE CARD  -  show this screen to the coordinator                  |
+|                                                                      |
+|  Team           : IvI|
+|  Score          : 100 / 100                                          |
+|  Issues fixed   : 10 / 10  (01, 02, 03, 04, 05, 06, 07, 08, 09, 10)  |
+|  Core checks    : 21 / 21                                            |
+|  Date and time  : 12/2/2026 3:48:06 PM                               |
+|  Time since your first run : 1 h 12 min                              |
+|  Run ID         : 20261202154700-0018a41a                            |
++----------------------------------------------------------------------+
    ```
 3. When you think this is your best score (for example **100 / 100**), **call the coordinator to your
    desk right away** and show the score card on your screen. Don't close the terminal before they've seen it.
@@ -489,3 +489,5 @@ Never share or commit your `.env` file.
 | `npm run evaluate` can't download (no internet) | It automatically falls back to the MongoDB installed on your computer. Make sure MongoDB is installed and running (`npm run check:db`) |
 | `npm run evaluate` says "Could not get a test database" | Connect to the internet once, **or** install and start MongoDB (Step 2), then run it again |
 | I broke the data | `npm run seed` resets it |
+
+

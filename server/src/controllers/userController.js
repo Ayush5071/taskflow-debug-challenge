@@ -34,10 +34,8 @@ const changePassword = asyncHandler(async (req, res) => {
  * Optional `status` filter (comma separated).
  */
 const myTasks = asyncHandler(async (req, res) => {
-  const assigneeId =
-    typeof req.query.assignee === 'string' && isValidId(req.query.assignee) ? req.query.assignee : req.user._id;
-
-  const filter = { assignee: assigneeId };
+  const myProjects = await Project.find({ 'members.user': req.user._id }).select('_id');
+  const filter = { assignee: req.user._id, project: { $in: myProjects.map((p) => p._id) } };
   if (req.query.status) filter.status = { $in: parseList(req.query.status, Task.STATUSES, 'status') };
 
   const tasks = await Task.find(filter)
