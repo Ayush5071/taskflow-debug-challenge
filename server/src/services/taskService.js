@@ -234,6 +234,17 @@ async function updateTask({ project, taskId, actor, body }) {
 
   updates = applyStatusTransition(updates, task.status);
 
+  // Take an independent snapshot before updating the document.
+  const before = task.toObject();
+  const after = { ...before, ...updates };
+
+  const changes = diffFields(
+    before,
+    after,
+    Object.keys(updates).filter((field) => field !== 'completedAt')
+  );
+
+  // Atomically update only if the client's version is still current.
   const updatedTask = await Task.findOneAndUpdate(
     {
       _id: taskId,
@@ -256,9 +267,7 @@ async function updateTask({ project, taskId, actor, body }) {
       project: project._id,
     }).select('version');
 
-    if (!currentTask) {
-      throw notFound('Task not found');
-    }
+    if (!currentTask) throw notFound('Task not found');
 
     throw conflict(
       'This task was changed by someone else. Reload it and try again.',
@@ -267,15 +276,17 @@ async function updateTask({ project, taskId, actor, body }) {
     );
   }
 
-  const changes = diffFields(before, task, Object.keys(updates).filter((f) => f !== 'completedAt'));
-  await recordActivity({
-    actor: actor._id,
-    action: 'task.updated',
-    changes,
-    ...taskActivityContext(task),
-  });
+  // Record history only when actual fields changed.
+  if (changes.length > 0) {
+    await recordActivity({
+      ...taskActivityContext(updatedTask),
+      actor: actor._id,
+      action: 'task.updated',
+      changes,
+    });
+  }
 
-  return task;
+  return updatedTask;
 }
 
 module.exports = {
