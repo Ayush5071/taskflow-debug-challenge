@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const { Task, User } = require('../models');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -26,7 +27,8 @@ function toMap(groups, keys) {
  * All day boundaries are UTC. The completion trend covers the last 7 calendar
  * days including today (oldest first).
  */
-async function getProjectDashboard(projectId, now = new Date()) {
+async function getProjectDashboard(projectIdInput, now = new Date()) {
+  const projectId = new mongoose.Types.ObjectId(String(projectIdInput));
   const trendStart = new Date(startOfUtcDay(now).getTime() - (TREND_DAYS - 1) * DAY_MS);
   const weekAhead = new Date(now.getTime() + 7 * DAY_MS);
 
@@ -37,7 +39,7 @@ async function getProjectDashboard(projectId, now = new Date()) {
         total: [{ $count: 'count' }],
         byStatus: [{ $group: { _id: '$status', count: { $sum: 1 } } }],
         byPriority: [{ $group: { _id: '$priority', count: { $sum: 1 } } }],
-        overdue: [{ $match: { dueDate: { $ne: null, $lt: now } } }, { $count: 'count' }],
+        overdue: [{ $match: { status: { $ne: 'done' }, dueDate: { $ne: null, $lt: now } } }, { $count: 'count' }],
         dueThisWeek: [
           { $match: { status: { $ne: 'done' }, dueDate: { $gte: now, $lte: weekAhead } } },
           { $count: 'count' },
